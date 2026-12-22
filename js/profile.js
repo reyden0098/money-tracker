@@ -43,6 +43,32 @@ const DEFAULT_DASHBOARD_STATE = {
   ]
 };
 
+const EMPTY_DASHBOARD_STATE = {
+  income: 0,
+  expenses: 0,
+  categories: {
+    Food: 0,
+    Transport: 0,
+    Bills: 0,
+    Shopping: 0
+  },
+  transactions: []
+};
+
+const EMPTY_WALLET_STATE = {
+  lastSyncedBalance: 0,
+  accounts: [
+    { id: "acc_cash", name: "Cash on Hand", type: "Cash", balance: 0 }
+  ],
+  budgets: {
+    Food: 0,
+    Transport: 0,
+    Bills: 0,
+    Shopping: 0
+  },
+  transfers: []
+};
+
 const DEFAULT_SETTINGS = {
   monthlySavingsGoal: 30000,
   budgetAlerts: true,
@@ -69,6 +95,14 @@ const formatPeso = (num) => {
 
 function cloneDefaultState() {
   return JSON.parse(JSON.stringify(DEFAULT_DASHBOARD_STATE));
+}
+
+function cloneEmptyDashboardState() {
+  return JSON.parse(JSON.stringify(EMPTY_DASHBOARD_STATE));
+}
+
+function cloneEmptyWalletState() {
+  return JSON.parse(JSON.stringify(EMPTY_WALLET_STATE));
 }
 
 function loadAllData() {
@@ -237,7 +271,6 @@ document.getElementById("editProfileForm").addEventListener("submit", (e) => {
     return;
   }
 
-  // Update matching saved account in mt_users if present
   const userIdx = users.findIndex((u) => u.email === oldEmail);
   if (userIdx !== -1) {
     users[userIdx].name = newName;
@@ -421,6 +454,27 @@ document.getElementById("resetDataBtn").addEventListener("click", () => {
     renderAll();
     showToast("Demo data restored!");
   }
+});
+
+// 5. Delete All Data Confirmation Modal
+const deleteAllModal = wireModal(
+  "deleteAllModal",
+  ["deleteAllDataBtn"],
+  "closeDeleteAllBtn"
+);
+
+document.getElementById("cancelDeleteAllBtn").addEventListener("click", () => {
+  deleteAllModal.classList.add("hidden");
+});
+
+document.getElementById("confirmDeleteAllBtn").addEventListener("click", () => {
+  state = cloneEmptyDashboardState();
+  localStorage.setItem("mt_dashboard_state", JSON.stringify(state));
+  localStorage.setItem("mt_wallet_state", JSON.stringify(cloneEmptyWalletState()));
+
+  renderAll();
+  deleteAllModal.classList.add("hidden");
+  showToast("All data deleted and synced to cloud.");
 });
 
 // Sign Out
