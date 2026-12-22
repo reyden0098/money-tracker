@@ -68,14 +68,43 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
-/* Auth screens full dynamic height + safe areas */
-.auth-wrapper {
+/* Center Login & Register cards without stretching them vertically */
+body:not(:has(.app-shell)) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-content: safe center;
   min-height: 100vh;
   min-height: 100dvh;
-  padding-top: max(20px, env(safe-area-inset-top));
-  padding-bottom: max(20px, env(safe-area-inset-bottom));
-  padding-left: max(16px, env(safe-area-inset-left));
-  padding-right: max(16px, env(safe-area-inset-right));
+  padding: max(20px, env(safe-area-inset-top))
+           max(16px, env(safe-area-inset-right))
+           max(20px, env(safe-area-inset-bottom))
+           max(16px, env(safe-area-inset-left));
+}
+
+body:not(:has(.app-shell)) > main,
+body:not(:has(.app-shell)) > section,
+body:not(:has(.app-shell)) > div:not(.toast):not(.modal-backdrop),
+body:not(:has(.app-shell)) .auth-wrapper,
+body:not(:has(.app-shell)) .auth-card,
+body:not(:has(.app-shell)) .login-card,
+body:not(:has(.app-shell)) .register-card {
+  min-height: 0 !important;
+  height: auto !important;
+  flex: 0 0 auto;
+}
+
+body:not(:has(.app-shell)) .auth-wrapper {
+  width: 100%;
+}
+
+body:not(:has(.app-shell)) .auth-card,
+body:not(:has(.app-shell)) .login-card,
+body:not(:has(.app-shell)) .register-card {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Smooth momentum scrolling for horizontal chip rows on iOS & Android */
