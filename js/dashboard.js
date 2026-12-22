@@ -49,7 +49,7 @@ function showToast(msg) {
   toast.textContent = msg;
   toast.classList.remove("hidden");
   clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => toast.classList.add("hidden"), 2200);
+  showToast.timer = setTimeout(() => toast.classList.add("hidden"), 2400);
 }
 
 function loadGreeting() {
@@ -241,11 +241,62 @@ txForm.addEventListener("submit", (e) => {
   resetTxModal();
   addModal.classList.add("hidden");
   showToast("Transaction added!");
+  window.MTNotifications?.checkBudgetAlerts(showToast);
 });
 
-// Header & Bottom Nav Actions
+// Notifications Modal & Email Trigger
+const notifModal = document.getElementById("notifModal");
+const notifList = document.getElementById("notifList");
+const sendEmailSummaryBtn = document.getElementById("sendEmailSummaryBtn");
+
+function renderNotifModal() {
+  const alerts = window.MTNotifications ? window.MTNotifications.getActiveAlerts() : [];
+  if (!alerts.length) {
+    notifList.innerHTML = `<li class="empty-state">You're all caught up! Set category limits in Wallet to get 85% budget alert emails.</li>`;
+    return;
+  }
+
+  notifList.innerHTML = alerts
+    .map(
+      (a) => `
+        <li style="padding: 12px 14px; border-radius: 14px; background: ${a.level === "over" ? "#fff1f2" : "#fff7ed"}; border: 1px solid ${a.level === "over" ? "#fecdd3" : "#fed7aa"};">
+          <strong style="display: block; font-size: 0.86rem; color: ${a.level === "over" ? "#be123c" : "#c2410c"};">${a.title}</strong>
+          <span style="display: block; font-size: 0.78rem; color: #475569; margin-top: 3px;">${a.body}</span>
+        </li>
+      `
+    )
+    .join("");
+}
+
 document.getElementById("notifBtn").addEventListener("click", () => {
-  showToast("You're on track with your monthly budget!");
+  renderNotifModal();
+  notifModal.classList.remove("hidden");
+  window.MTNotifications?.markAlertsSeen();
+});
+
+document.getElementById("closeNotifBtn").addEventListener("click", () => {
+  notifModal.classList.add("hidden");
+});
+
+notifModal.addEventListener("click", (e) => {
+  if (e.target === notifModal) notifModal.classList.add("hidden");
+});
+
+sendEmailSummaryBtn.addEventListener("click", async () => {
+  const originalText = sendEmailSummaryBtn.textContent;
+  sendEmailSummaryBtn.disabled = true;
+  sendEmailSummaryBtn.textContent = "Sending...";
+
+  const result = await window.MTNotifications.sendSummaryEmail();
+  sendEmailSummaryBtn.disabled = false;
+  sendEmailSummaryBtn.textContent = originalText;
+
+  if (result.ok) {
+    notifModal.classList.add("hidden");
+    showToast(`Summary emailed to ${result.email}!`);
+  } else {
+    showToast(result.reason);
+  }
 });
 
 document.getElementById("avatarBtn").addEventListener("click", () => {
@@ -273,8 +324,10 @@ window.addEventListener("pageshow", () => {
   loadGreeting();
   updateSummaryAndChart();
   renderTransactions();
+  window.MTNotifications?.updateBellBadge();
 });
 
 loadGreeting();
 updateSummaryAndChart();
 renderTransactions();
+window.MTNotifications?.updateBellBadge();
