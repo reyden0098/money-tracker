@@ -1,0 +1,9 @@
+{
+  "name": "Money Tracker",
+  "short_name": "Money Tracker",
+  "description": "Track where your money goes",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#4b6bfb"
+}

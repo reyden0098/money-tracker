@@ -1,11 +1,143 @@
 /* =========================================================
-   Money Tracker — Tablet & Desktop Responsive Overrides
-   Mobile (< 768px) remains untouched.
+   Money Tracker — Cross-Browser (Android & iOS) + Responsive
    ========================================================= */
+
+/* ---------- Global Cross-Browser Normalization ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent double-tap zoom delay & accidental text selection on UI controls */
+button,
+a,
+.chip,
+.nav-item,
+.setting-row,
+.action-pill-btn {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Prevent iOS Safari auto-zoom on focus & normalize native OS form styling */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  font-size: max(16px, 1rem);
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Keep custom dropdown chevron consistent across iOS Safari & Android browsers */
+select.sheet-input {
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+
+/* Remove number input spinner arrows across Chrome, Safari, Edge, and Firefox */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Auth screens full dynamic height + safe areas */
+.auth-wrapper {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: max(20px, env(safe-area-inset-top));
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+
+/* Smooth momentum scrolling for horizontal chip rows on iOS & Android */
+.category-chips {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.category-chips::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe-area spacing on phones & tablets (notches, Dynamic Island, home bar) */
+@media (max-width: 1023px) {
+  .app-shell {
+    padding-top: max(18px, calc(12px + env(safe-area-inset-top)));
+    padding-bottom: calc(108px + env(safe-area-inset-bottom));
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  .bottom-nav {
+    bottom: max(14px, calc(10px + env(safe-area-inset-bottom)));
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+}
+
+@media (max-width: 767px) {
+  .modal-sheet {
+    max-height: 88dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Prevent clipping on ultra-narrow phones (320px–360px) */
+@media (max-width: 360px) {
+  .summary-grid {
+    gap: 8px;
+  }
+
+  .balance-amount {
+    font-size: 1.75rem;
+  }
+}
+
+/* Respect user accessibility preference for reduced animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 /* ---------- Tablet & Up (>= 768px) ---------- */
 @media (min-width: 768px) {
-  /* Auth screens (Login & Register) */
   .auth-card {
     max-width: 440px;
     width: 100%;
@@ -13,19 +145,16 @@
     border-radius: 30px;
   }
 
-  /* Wider centered container on tablets */
   .app-shell {
     max-width: 720px;
-    padding-left: 28px;
-    padding-right: 28px;
+    padding-left: max(28px, env(safe-area-inset-left));
+    padding-right: max(28px, env(safe-area-inset-right));
   }
 
-  /* Keep floating bottom nav proportional on tablets */
   .bottom-nav {
     max-width: 460px;
   }
 
-  /* Convert bottom-sheet modals into centered dialog cards */
   .modal-backdrop {
     align-items: center;
     justify-content: center;
@@ -37,21 +166,19 @@
     width: 100%;
     border-radius: 26px;
     margin: 0 auto;
-    max-height: 90vh;
+    max-height: 90dvh;
     overflow-y: auto;
   }
 }
 
 /* ---------- PC & Laptop (>= 1024px) ---------- */
 @media (min-width: 1024px) {
-  /* Reserve space on the left for the desktop sidebar */
   body:has(.app-shell) {
     display: block;
     padding-left: 248px;
     padding-bottom: 0;
   }
 
-  /* Transform bottom nav into a sleek fixed left sidebar */
   .bottom-nav {
     position: fixed;
     top: 0;
@@ -62,6 +189,7 @@
     width: 248px;
     max-width: 248px;
     height: 100vh;
+    height: 100dvh;
     border-radius: 0;
     padding: 28px 18px 24px;
     display: flex;
@@ -72,11 +200,9 @@
     background: #ffffff;
     border-right: 1px solid rgba(15, 23, 42, 0.08);
     box-shadow: 4px 0 24px rgba(15, 23, 42, 0.04);
-    box-sizing: border-box;
     z-index: 40;
   }
 
-  /* Sidebar App Brand Header */
   .bottom-nav::before {
     content: "Money Tracker";
     display: block;
@@ -92,7 +218,6 @@
     color: transparent;
   }
 
-  /* Sidebar Navigation Items (Icon + Label from aria-label) */
   .bottom-nav .nav-item {
     width: 100%;
     height: auto;
@@ -121,13 +246,11 @@
     font-weight: 600;
   }
 
-  /* Keep nav items ordered above the Add button */
   .bottom-nav .nav-item[data-nav="home"] { order: 1; }
   .bottom-nav .nav-item[data-nav="analytics"] { order: 2; }
   .bottom-nav .nav-item[data-nav="wallet"] { order: 3; }
   .bottom-nav .nav-item[data-nav="profile"] { order: 4; }
 
-  /* Turn floating + FAB into a full-width sidebar CTA button */
   .bottom-nav .fab-add {
     order: 5;
     position: static;
@@ -161,12 +284,10 @@
     color: #ffffff;
   }
 
-  /* Hide redundant mobile back-to-dashboard arrow when sidebar is visible */
   a.icon-circle-btn[href="dashboard.html"] {
     display: none;
   }
 
-  /* Main Desktop 2-Column Workspace Grid */
   .app-shell {
     width: 100%;
     max-width: 1120px;
@@ -176,7 +297,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
     align-items: start;
-    box-sizing: border-box;
   }
 
   .app-shell > * {
@@ -184,7 +304,7 @@
     margin-bottom: 0;
   }
 
-  /* --- 1. Dashboard Grid Layout --- */
+  /* 1. Dashboard Grid */
   .app-shell:has(.top-bar) .top-bar {
     grid-column: 1 / -1;
   }
@@ -229,7 +349,7 @@
     grid-column: 1 / -1;
   }
 
-  /* --- 2. Analytics Grid Layout --- */
+  /* 2. Analytics Grid */
   .app-shell:has(.analytics-header) .analytics-header,
   .app-shell:has(.analytics-header) .analytics-hero,
   .app-shell:has(.analytics-header) .insight-banner {
@@ -245,7 +365,7 @@
     height: 100%;
   }
 
-  /* --- 3. Wallet Grid Layout --- */
+  /* 3. Wallet Grid */
   .app-shell:has(.wallet-header) .wallet-header,
   .app-shell:has(.wallet-header) .wallet-hero {
     grid-column: 1 / -1;
@@ -274,7 +394,7 @@
     grid-column: 1 / -1;
   }
 
-  /* --- 4. Profile & Settings Grid Layout --- */
+  /* 4. Profile & Settings Grid */
   .app-shell:has(.profile-header) .profile-header {
     grid-column: 1 / -1;
   }
@@ -302,7 +422,6 @@
     margin-top: 6px;
   }
 
-  /* Position Toast in bottom-right corner on desktop */
   .toast {
     left: auto;
     right: 28px;
@@ -311,7 +430,7 @@
   }
 }
 
-/* ---------- Mouse Hover Polish ---------- */
+/* ---------- Mouse Hover Polish (Desktop Only) ---------- */
 @media (hover: hover) {
   .bottom-nav .nav-item:hover:not(.active) {
     background: rgba(15, 23, 42, 0.05);
