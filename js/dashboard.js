@@ -1,46 +1,13 @@
 const DEFAULT_STATE = {
-  income: 32000,
-  expenses: 7500,
+  income: 0,
+  expenses: 0,
   categories: {
-    Food: 2850,
-    Transport: 1650,
-    Bills: 3000,
+    Food: 0,
+    Transport: 0,
+    Bills: 0,
     Shopping: 0
   },
-  transactions: [
-    {
-      id: 1,
-      title: "Jollibee Food Delivery",
-      date: "Today, 12:30 PM",
-      amount: 380,
-      type: "expense",
-      category: "Food"
-    },
-    {
-      id: 2,
-      title: "Grab Ride",
-      date: "Yesterday, 6:15 PM",
-      amount: 220,
-      type: "expense",
-      category: "Transport"
-    },
-    {
-      id: 3,
-      title: "Meralco Electricity",
-      date: "Dec 10, 2026",
-      amount: 4200,
-      type: "expense",
-      category: "Bills"
-    },
-    {
-      id: 4,
-      title: "Freelance Pay",
-      date: "Dec 05, 2026",
-      amount: 15000,
-      type: "income",
-      category: "Income"
-    }
-  ]
+  transactions: []
 };
 
 const ICONS = {
@@ -148,7 +115,10 @@ function renderTransactions() {
   const visible = showAllTransactions ? filtered : filtered.slice(0, 4);
 
   if (visible.length === 0) {
-    list.innerHTML = `<li class="empty-state">No transactions in ${activeCategory} yet.</li>`;
+    list.innerHTML =
+      activeCategory === "All"
+        ? `<li class="empty-state">No transactions yet. Tap + to add your first record.</li>`
+        : `<li class="empty-state">No transactions in ${activeCategory} yet.</li>`;
     return;
   }
 

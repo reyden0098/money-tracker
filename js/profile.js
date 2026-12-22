@@ -1,48 +1,3 @@
-const DEFAULT_DASHBOARD_STATE = {
-  income: 32000,
-  expenses: 7500,
-  categories: {
-    Food: 2850,
-    Transport: 1650,
-    Bills: 3000,
-    Shopping: 0
-  },
-  transactions: [
-    {
-      id: 1,
-      title: "Jollibee Food Delivery",
-      date: "Today, 12:30 PM",
-      amount: 380,
-      type: "expense",
-      category: "Food"
-    },
-    {
-      id: 2,
-      title: "Grab Ride",
-      date: "Yesterday, 6:15 PM",
-      amount: 220,
-      type: "expense",
-      category: "Transport"
-    },
-    {
-      id: 3,
-      title: "Meralco Electricity",
-      date: "Dec 10, 2026",
-      amount: 4200,
-      type: "expense",
-      category: "Bills"
-    },
-    {
-      id: 4,
-      title: "Freelance Pay",
-      date: "Dec 05, 2026",
-      amount: 15000,
-      type: "income",
-      category: "Income"
-    }
-  ]
-};
-
 const EMPTY_DASHBOARD_STATE = {
   income: 0,
   expenses: 0,
@@ -93,10 +48,6 @@ const formatPeso = (num) => {
   );
 };
 
-function cloneDefaultState() {
-  return JSON.parse(JSON.stringify(DEFAULT_DASHBOARD_STATE));
-}
-
 function cloneEmptyDashboardState() {
   return JSON.parse(JSON.stringify(EMPTY_DASHBOARD_STATE));
 }
@@ -108,7 +59,7 @@ function cloneEmptyWalletState() {
 function loadAllData() {
   state =
     JSON.parse(localStorage.getItem("mt_dashboard_state") || "null") ||
-    cloneDefaultState();
+    cloneEmptyDashboardState();
 
   settings = {
     ...DEFAULT_SETTINGS,
@@ -444,19 +395,7 @@ importFileInput.addEventListener("change", (e) => {
   reader.readAsText(file);
 });
 
-// Reset Demo Data
-document.getElementById("resetDataBtn").addEventListener("click", () => {
-  if (confirm("Reset transactions, wallets, and budgets back to the default demo data?")) {
-    localStorage.removeItem("mt_dashboard_state");
-    localStorage.removeItem("mt_wallet_state");
-    loadAllData();
-    localStorage.setItem("mt_dashboard_state", JSON.stringify(state));
-    renderAll();
-    showToast("Demo data restored!");
-  }
-});
-
-// 5. Delete All Data Confirmation Modal
+// Delete All Data Confirmation Modal
 const deleteAllModal = wireModal(
   "deleteAllModal",
   ["deleteAllDataBtn"],
@@ -485,7 +424,7 @@ document.getElementById("signOutBtn").addEventListener("click", () => {
   }
 });
 
-// 4. Quick Add Transaction Modal (+)
+// Quick Add Transaction Modal (+)
 const txForm = document.getElementById("txForm");
 const txCategory = document.getElementById("txCategory");
 

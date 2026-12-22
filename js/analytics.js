@@ -1,46 +1,13 @@
 const DEFAULT_STATE = {
-  income: 32000,
-  expenses: 7500,
+  income: 0,
+  expenses: 0,
   categories: {
-    Food: 2850,
-    Transport: 1650,
-    Bills: 3000,
+    Food: 0,
+    Transport: 0,
+    Bills: 0,
     Shopping: 0
   },
-  transactions: [
-    {
-      id: 1,
-      title: "Jollibee Food Delivery",
-      date: "Today, 12:30 PM",
-      amount: 380,
-      type: "expense",
-      category: "Food"
-    },
-    {
-      id: 2,
-      title: "Grab Ride",
-      date: "Yesterday, 6:15 PM",
-      amount: 220,
-      type: "expense",
-      category: "Transport"
-    },
-    {
-      id: 3,
-      title: "Meralco Electricity",
-      date: "Dec 10, 2026",
-      amount: 4200,
-      type: "expense",
-      category: "Bills"
-    },
-    {
-      id: 4,
-      title: "Freelance Pay",
-      date: "Dec 05, 2026",
-      amount: 15000,
-      type: "income",
-      category: "Income"
-    }
-  ]
+  transactions: []
 };
 
 const CATEGORY_META = {
@@ -99,7 +66,7 @@ function showToast(msg) {
   showToast.timer = setTimeout(() => toast.classList.add("hidden"), 2300);
 }
 
-// Build period dataset synced with live state.income and state.expenses
+// Build period dataset synced strictly with live state.income and state.expenses
 function getPeriodDataset(period) {
   const inc = state.income;
   const exp = state.expenses;
@@ -126,14 +93,17 @@ function getPeriodDataset(period) {
   }
 
   if (period === "sixMonths") {
-    const series = [
-      { label: "Jul", income: 27500, expense: 11200 },
-      { label: "Aug", income: 29000, expense: 9800 },
-      { label: "Sep", income: 28500, expense: 12400 },
-      { label: "Oct", income: 31000, expense: 8900 },
-      { label: "Nov", income: 30000, expense: 10300 },
-      { label: "Dec", income: inc, expense: exp }
-    ];
+    const now = new Date();
+    const series = [];
+    for (let i = 5; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      const label = d.toLocaleDateString("en-US", { month: "short" });
+      series.push({
+        label,
+        income: i === 0 ? inc : 0,
+        expense: i === 0 ? exp : 0
+      });
+    }
     return {
       heroLabel: "6-MONTH NET SAVINGS",
       days: 180,
@@ -214,19 +184,28 @@ function renderHeroAndInsights(dataset, rankedCategories) {
   document.getElementById("avgDailySpend").textContent = formatPeso(dailyAvg);
 
   const topCategory = rankedCategories[0];
-  document.getElementById("topCategoryName").textContent =
-    topCategory && topCategory.amount > 0 ? topCategory.name : "None";
+  const hasTopSpend = Boolean(topCategory && topCategory.amount > 0);
+  document.getElementById("topCategoryName").textContent = hasTopSpend
+    ? topCategory.name
+    : "None";
 
   // Smart Financial Insight text
   const insightEl = document.getElementById("insightText");
   const totalCatSpend = rankedCategories.reduce((s, c) => s + c.amount, 0) || 1;
-  const topShare = topCategory
+  const topShare = hasTopSpend
     ? Math.round((topCategory.amount / totalCatSpend) * 100)
     : 0;
 
-  if (net < 0) {
-    insightEl.textContent = `Heads up: expenses exceed income by ${formatPeso(Math.abs(net))}. Trimming ${topCategory.name} (${topShare}% of spending) is the fastest way back to positive savings.`;
-  } else if (Number(savingsRate) >= 50) {
+  if (dataset.totalIncome === 0 && dataset.totalExpense === 0) {
+    insightEl.textContent =
+      "No transactions recorded yet. Tap + to log your first income or expense and unlock personalized insights.";
+  } else if (net < 0) {
+    insightEl.textContent = hasTopSpend
+      ? `Heads up: expenses exceed income by ${formatPeso(Math.abs(net))}. Trimming ${topCategory.name} (${topShare}% of spending) is the fastest way back to positive savings.`
+      : `Heads up: expenses exceed income by ${formatPeso(Math.abs(net))}. Logging income or reducing expenses will bring your balance back into positive territory.`;
+  } else if (dataset.totalExpense === 0) {
+    insightEl.textContent = `Great start! You've saved 100.0% of your ${formatPeso(dataset.totalIncome)} income with no expenses logged yet.`;
+  } else if (Number(savingsRate) >= 50 && hasTopSpend) {
     insightEl.textContent = `Strong pace! You're saving ${savingsRate}% of your income, while ${topCategory.name} accounts for your largest expense share at ${topShare}% (${formatPeso(topCategory.amount)}).`;
   } else {
     insightEl.textContent = `You're saving ${savingsRate}% of your income. Keeping daily spending near ${formatPeso(dailyAvg)} will help protect your monthly savings goal.`;
@@ -346,6 +325,11 @@ document.querySelectorAll(".period-btn").forEach((btn) => {
 
 // Export CSV Report
 document.getElementById("exportBtn").addEventListener("click", () => {
+  if (!state.transactions.length) {
+    showToast("No transactions to export yet.");
+    return;
+  }
+
   const rows = [
     ["Title", "Category", "Type", "Amount (PHP)", "Date"],
     ...state.transactions.map((t) => [
