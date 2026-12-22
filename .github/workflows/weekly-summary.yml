@@ -1,0 +1,33 @@
+name: Weekly Money Tracker Email Summary
+
+on:
+  schedule:
+    # Every Sunday at 12:00 UTC (8:00 PM Philippine Time)
+    - cron: "0 12 * * 0"
+  workflow_dispatch:
+
+jobs:
+  send-weekly-emails:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Firebase Admin SDK
+        working-directory: .github/weekly-mailer
+        run: npm init -y && npm install firebase-admin
+
+      - name: Send weekly summaries to all users
+        working-directory: .github/weekly-mailer
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          EMAILJS_SERVICE_ID: service_8bky9aa
+          EMAILJS_TEMPLATE_ID: template_cx8pvu5
+          EMAILJS_PUBLIC_KEY: rKj8NctkuGp0PFtZj
+          EMAILJS_PRIVATE_KEY: ${{ secrets.EMAILJS_PRIVATE_KEY }}
+        run: node send-weekly-summary.mjs

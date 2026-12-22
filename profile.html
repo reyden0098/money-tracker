@@ -167,21 +167,23 @@
           </span>
         </label>
 
-        <label class="setting-row toggle-row" for="toggleDailyReminder">
+        <label class="setting-row toggle-row" for="toggleWeeklySummary">
           <div class="setting-left">
             <span class="setting-icon icon-cyan" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"></circle>
-                <polyline points="12 7 12 12 15 15"></polyline>
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
               </svg>
             </span>
             <div class="setting-text">
-              <span class="setting-title">Daily Log Reminder</span>
-              <span class="setting-sub">Evening prompt to record expenses</span>
+              <span class="setting-title">Weekly Email Summary</span>
+              <span class="setting-sub">Sunday 8:00 PM balance &amp; spending recap</span>
             </div>
           </div>
           <span class="switch">
-            <input type="checkbox" id="toggleDailyReminder" />
+            <input type="checkbox" id="toggleWeeklySummary" checked />
             <span class="slider"></span>
           </span>
         </label>
@@ -498,6 +500,7 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script type="module" src="js/cloud-sync.js"></script>
+  <script src="js/notifications.js"></script>
   <script src="js/profile.js"></script>
 </body>
 </html>

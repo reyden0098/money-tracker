@@ -27,7 +27,7 @@ const EMPTY_WALLET_STATE = {
 const DEFAULT_SETTINGS = {
   monthlySavingsGoal: 30000,
   budgetAlerts: true,
-  dailyReminder: false,
+  weeklySummary: true,
   privacyMode: false
 };
 
@@ -163,8 +163,9 @@ function renderSavingsGoal() {
 }
 
 function renderToggles() {
-  document.getElementById("toggleBudgetAlerts").checked = Boolean(settings.budgetAlerts);
-  document.getElementById("toggleDailyReminder").checked = Boolean(settings.dailyReminder);
+  document.getElementById("toggleBudgetAlerts").checked = settings.budgetAlerts !== false;
+  const weeklyEl = document.getElementById("toggleWeeklySummary");
+  if (weeklyEl) weeklyEl.checked = settings.weeklySummary !== false;
   document.getElementById("togglePrivacyMode").checked = Boolean(settings.privacyMode);
 }
 
@@ -318,11 +319,18 @@ document.getElementById("toggleBudgetAlerts").addEventListener("change", (e) => 
   showToast(settings.budgetAlerts ? "Budget alerts enabled." : "Budget alerts muted.");
 });
 
-document.getElementById("toggleDailyReminder").addEventListener("change", (e) => {
-  settings.dailyReminder = e.target.checked;
-  saveSettings();
-  showToast(settings.dailyReminder ? "Daily reminder turned on." : "Daily reminder turned off.");
-});
+const weeklyToggleEl = document.getElementById("toggleWeeklySummary");
+if (weeklyToggleEl) {
+  weeklyToggleEl.addEventListener("change", (e) => {
+    settings.weeklySummary = e.target.checked;
+    saveSettings();
+    showToast(
+      settings.weeklySummary
+        ? "Weekly email summary enabled."
+        : "Weekly email summary turned off."
+    );
+  });
+}
 
 document.getElementById("togglePrivacyMode").addEventListener("change", (e) => {
   settings.privacyMode = e.target.checked;
@@ -410,6 +418,8 @@ document.getElementById("confirmDeleteAllBtn").addEventListener("click", () => {
   state = cloneEmptyDashboardState();
   localStorage.setItem("mt_dashboard_state", JSON.stringify(state));
   localStorage.setItem("mt_wallet_state", JSON.stringify(cloneEmptyWalletState()));
+  localStorage.removeItem("mt_sent_alerts");
+  localStorage.removeItem("mt_seen_alerts_sig");
 
   renderAll();
   deleteAllModal.classList.add("hidden");
@@ -477,6 +487,7 @@ txForm.addEventListener("submit", (e) => {
   resetTxModal();
   addModal.classList.add("hidden");
   showToast("Transaction added!");
+  window.MTNotifications?.checkBudgetAlerts(showToast);
 });
 
 // Bottom Navigation Bar Links
