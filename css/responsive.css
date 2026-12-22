@@ -127,7 +127,7 @@ body:not(:has(.app-shell)) .register-card {
   }
 
   .bottom-nav {
-    bottom: max(14px, calc(10px + env(safe-area-inset-bottom)));
+    bottom: max(12px, env(safe-area-inset-bottom));
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
   }
@@ -139,6 +139,112 @@ body:not(:has(.app-shell)) .register-card {
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Fix clipping & spacing on iPhone / narrow mobile screens (<= 480px) */
+@media (max-width: 480px) {
+  /* 1. Keep long usernames tidy without crowding the notification bell */
+  .top-bar {
+    gap: 10px;
+  }
+
+  .top-bar > div,
+  .greeting-wrap,
+  .header-left {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .top-bar h1,
+  .greeting-title {
+    font-size: clamp(1.05rem, 4.4vw, 1.3rem);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* 2. Prevent Income / Expenses pills from clipping past the balance card */
+  .balance-card {
+    padding: 20px 16px;
+    overflow: hidden;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+
+  .summary-pill {
+    min-width: 0;
+    width: 100%;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .summary-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+
+  .summary-meta {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .summary-title {
+    font-size: 0.72rem;
+  }
+
+  .summary-value {
+    font-size: clamp(0.8rem, 3.6vw, 0.96rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 3. Fit Monthly Spending donut & right-side Bills legend cleanly inside card */
+  .spending-card {
+    padding: 18px 14px;
+    overflow: hidden;
+  }
+
+  .spending-card > div:last-child {
+    gap: 6px;
+    align-items: center;
+  }
+
+  .spending-card > div:last-child > * {
+    min-width: 0;
+  }
+
+  .spending-card > div:last-child > div:has(svg),
+  .spending-card .donut-wrap,
+  .spending-card .donut-container {
+    width: 112px !important;
+    height: 112px !important;
+    flex-shrink: 0;
+  }
+
+  .spending-card svg {
+    width: 112px !important;
+    height: 112px !important;
+    max-width: 100%;
+  }
+
+  #donutSpentAmount {
+    font-size: 0.88rem;
+  }
+
+  #legendFood,
+  #legendTransport,
+  #legendBills {
+    font-size: 0.68rem;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
   }
 }
 
