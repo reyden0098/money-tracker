@@ -1,0 +1,330 @@
+/* =========================================================
+   Money Tracker — Tablet & Desktop Responsive Overrides
+   Mobile (< 768px) remains untouched.
+   ========================================================= */
+
+/* ---------- Tablet & Up (>= 768px) ---------- */
+@media (min-width: 768px) {
+  /* Auth screens (Login & Register) */
+  .auth-card {
+    max-width: 440px;
+    width: 100%;
+    padding: 42px 38px;
+    border-radius: 30px;
+  }
+
+  /* Wider centered container on tablets */
+  .app-shell {
+    max-width: 720px;
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  /* Keep floating bottom nav proportional on tablets */
+  .bottom-nav {
+    max-width: 460px;
+  }
+
+  /* Convert bottom-sheet modals into centered dialog cards */
+  .modal-backdrop {
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .modal-sheet {
+    max-width: 460px;
+    width: 100%;
+    border-radius: 26px;
+    margin: 0 auto;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}
+
+/* ---------- PC & Laptop (>= 1024px) ---------- */
+@media (min-width: 1024px) {
+  /* Reserve space on the left for the desktop sidebar */
+  body:has(.app-shell) {
+    display: block;
+    padding-left: 248px;
+    padding-bottom: 0;
+  }
+
+  /* Transform bottom nav into a sleek fixed left sidebar */
+  .bottom-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: auto;
+    transform: none;
+    width: 248px;
+    max-width: 248px;
+    height: 100vh;
+    border-radius: 0;
+    padding: 28px 18px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 8px;
+    background: #ffffff;
+    border-right: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 4px 0 24px rgba(15, 23, 42, 0.04);
+    box-sizing: border-box;
+    z-index: 40;
+  }
+
+  /* Sidebar App Brand Header */
+  .bottom-nav::before {
+    content: "Money Tracker";
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    padding: 4px 12px 18px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    background: linear-gradient(135deg, #4b6bfb, #a445ed);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Sidebar Navigation Items (Icon + Label from aria-label) */
+  .bottom-nav .nav-item {
+    width: 100%;
+    height: auto;
+    padding: 12px 14px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+
+  .bottom-nav .nav-item::after {
+    content: attr(aria-label);
+    font-family: "Poppins", sans-serif;
+    font-size: 0.94rem;
+    font-weight: 500;
+  }
+
+  .bottom-nav .nav-item.active {
+    background: rgba(99, 102, 241, 0.12);
+    font-weight: 600;
+  }
+
+  .bottom-nav .nav-item.active::after {
+    font-weight: 600;
+  }
+
+  /* Keep nav items ordered above the Add button */
+  .bottom-nav .nav-item[data-nav="home"] { order: 1; }
+  .bottom-nav .nav-item[data-nav="analytics"] { order: 2; }
+  .bottom-nav .nav-item[data-nav="wallet"] { order: 3; }
+  .bottom-nav .nav-item[data-nav="profile"] { order: 4; }
+
+  /* Turn floating + FAB into a full-width sidebar CTA button */
+  .bottom-nav .fab-add {
+    order: 5;
+    position: static;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    margin: auto 0 0 0;
+    width: 100%;
+    height: 48px;
+    border-radius: 14px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 10px 22px rgba(99, 102, 241, 0.28);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .bottom-nav .fab-add svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .bottom-nav .fab-add::after {
+    content: "Add Transaction";
+    font-family: "Poppins", sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  /* Hide redundant mobile back-to-dashboard arrow when sidebar is visible */
+  a.icon-circle-btn[href="dashboard.html"] {
+    display: none;
+  }
+
+  /* Main Desktop 2-Column Workspace Grid */
+  .app-shell {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px 36px 48px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+    box-sizing: border-box;
+  }
+
+  .app-shell > * {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  /* --- 1. Dashboard Grid Layout --- */
+  .app-shell:has(.top-bar) .top-bar {
+    grid-column: 1 / -1;
+  }
+
+  .app-shell:has(.top-bar) .balance-card {
+    grid-column: 1;
+    grid-row: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .app-shell:has(.top-bar) .spending-card {
+    grid-column: 2;
+    grid-row: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .app-shell:has(.top-bar) .category-chips {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .app-shell:has(.top-bar) .transactions-section {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  .app-shell:has(.top-bar) .transaction-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .app-shell:has(.top-bar) .transaction-list .empty-state {
+    grid-column: 1 / -1;
+  }
+
+  /* --- 2. Analytics Grid Layout --- */
+  .app-shell:has(.analytics-header) .analytics-header,
+  .app-shell:has(.analytics-header) .analytics-hero,
+  .app-shell:has(.analytics-header) .insight-banner {
+    grid-column: 1 / -1;
+  }
+
+  .app-shell:has(.analytics-header) .period-tabs {
+    grid-column: 1 / -1;
+    max-width: 440px;
+  }
+
+  .app-shell:has(.analytics-header) .analytics-card {
+    height: 100%;
+  }
+
+  /* --- 3. Wallet Grid Layout --- */
+  .app-shell:has(.wallet-header) .wallet-header,
+  .app-shell:has(.wallet-header) .wallet-hero {
+    grid-column: 1 / -1;
+  }
+
+  .app-shell:has(.wallet-header) .wallet-actions {
+    grid-column: 1 / -1;
+    max-width: 440px;
+  }
+
+  .app-shell:has(.wallet-header) .wallet-card {
+    height: 100%;
+  }
+
+  .app-shell:has(.wallet-header) .wallet-card:last-of-type {
+    grid-column: 1 / -1;
+  }
+
+  .app-shell:has(.wallet-header) .transfer-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .app-shell:has(.wallet-header) .transfer-list .empty-state {
+    grid-column: 1 / -1;
+  }
+
+  /* --- 4. Profile & Settings Grid Layout --- */
+  .app-shell:has(.profile-header) .profile-header {
+    grid-column: 1 / -1;
+  }
+
+  .app-shell:has(.profile-header) .profile-hero,
+  .app-shell:has(.profile-header) .settings-card {
+    height: 100%;
+  }
+
+  .app-shell:has(.profile-header) .settings-card:last-of-type {
+    grid-column: 1 / -1;
+  }
+
+  .app-shell:has(.profile-header) .settings-card:last-of-type .settings-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .app-shell:has(.profile-header) .signout-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 280px;
+    justify-self: center;
+    margin-top: 6px;
+  }
+
+  /* Position Toast in bottom-right corner on desktop */
+  .toast {
+    left: auto;
+    right: 28px;
+    bottom: 28px;
+    transform: none;
+  }
+}
+
+/* ---------- Mouse Hover Polish ---------- */
+@media (hover: hover) {
+  .bottom-nav .nav-item:hover:not(.active) {
+    background: rgba(15, 23, 42, 0.05);
+  }
+
+  .bottom-nav .fab-add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px rgba(99, 102, 241, 0.34);
+  }
+
+  .setting-row:hover,
+  .action-pill-btn:hover,
+  .chip:hover:not(.active) {
+    filter: brightness(0.97);
+  }
+}
