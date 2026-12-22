@@ -1,7 +1,7 @@
 (() => {
   const EMAILJS_CONFIG = {
     serviceId: "service_8bky9aa",
-    templateId: "template_d8cgqfw",
+    templateId: "template_cx8pvu5",
     publicKey: "rKj8NctkuGp0PFtZj"
   };
 
