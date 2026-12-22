@@ -1,557 +1,357 @@
-const DEFAULT_DASHBOARD_STATE = {
-  income: 0,
-  expenses: 0,
-  categories: {
-    Food: 0,
-    Transport: 0,
-    Bills: 0,
-    Shopping: 0
-  },
-  transactions: []
-};
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Wallet | Money Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/wallet.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="wallet-header">
+      <div class="header-left">
+        <a href="dashboard.html" class="icon-circle-btn" aria-label="Back to Dashboard">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </a>
+        <div>
+          <h1 class="page-title">My Wallet</h1>
+          <p class="greeting-sub">Manage accounts &amp; monthly budgets.</p>
+        </div>
+      </div>
 
-const ACCOUNT_ICONS = {
-  Bank: {
-    badgeClass: "badge-bank",
-    svg: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="21" x2="21" y2="21"></line><line x1="3" y1="10" x2="21" y2="10"></line><polygon points="12 3 2 10 22 10 12 3"></polygon><line x1="6" y1="10" x2="6" y2="21"></line><line x1="10" y1="10" x2="10" y2="21"></line><line x1="14" y1="10" x2="14" y2="21"></line><line x1="18" y1="10" x2="18" y2="21"></line></svg>`
-  },
-  "E-Wallet": {
-    badgeClass: "badge-ewallet",
-    svg: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>`
-  },
-  Cash: {
-    badgeClass: "badge-cash",
-    svg: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6 12h.01M18 12h.01"></path></svg>`
-  },
-  Savings: {
-    badgeClass: "badge-savings",
-    svg: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>`
-  }
-};
+      <button type="button" id="openAccountModalTopBtn" class="icon-circle-btn" title="Add account" aria-label="Add new wallet account">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+          <line x1="12" y1="9" x2="12" y2="15"></line>
+          <line x1="9" y1="12" x2="15" y2="12"></line>
+        </svg>
+      </button>
+    </header>
 
-const CATEGORY_META = {
-  Food: {
-    iconClass: "food",
-    fillClass: "fill-food",
-    svg: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 0 0 6 0V3"></path><line x1="7" y1="3" x2="7" y2="21"></line><path d="M18 3v18"></path><path d="M18 3c-2.5 0-4 2.5-4 6h4"></path></svg>`
-  },
-  Transport: {
-    iconClass: "transport",
-    fillClass: "fill-transport",
-    svg: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"></path><circle cx="7.5" cy="17.5" r="1.5"></circle><circle cx="16.5" cy="17.5" r="1.5"></circle></svg>`
-  },
-  Bills: {
-    iconClass: "bills",
-    fillClass: "fill-bills",
-    svg: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`
-  },
-  Shopping: {
-    iconClass: "shopping",
-    fillClass: "fill-shopping",
-    svg: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>`
-  }
-};
+    <!-- Hero Wallet Balance Card -->
+    <section class="balance-card wallet-hero" aria-label="Total wallet summary">
+      <div class="balance-top">
+        <div class="balance-label-wrap">
+          <span class="balance-label">TOTAL WALLET BALANCE</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+            <path d="M16 12h4"></path>
+          </svg>
+        </div>
+        <button type="button" id="toggleWalletEyeBtn" class="eye-btn" aria-label="Toggle wallet balance visibility">
+          <svg id="walletEyeOpen" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <svg id="walletEyeClosed" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-7 0-11-7-11-7a18.45 18.45 0 0 1 5.06-5.94"></path>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 5c7 0 11 7 11 7a18.5 18.5 0 0 1-2.16 3.19"></path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg>
+        </button>
+      </div>
 
-const cloneDefaultDashboardState = () =>
-  JSON.parse(JSON.stringify(DEFAULT_DASHBOARD_STATE));
+      <p id="totalWalletBalance" class="balance-amount">₱24,500.00</p>
 
-let state =
-  JSON.parse(localStorage.getItem("mt_dashboard_state") || "null") ||
-  cloneDefaultDashboardState();
-let walletState = null;
-let balanceHidden = false;
-let selectedTxType = "expense";
-
-const formatPeso = (num) => {
-  const sign = num < 0 ? "-" : "";
-  return (
-    sign +
-    "₱" +
-    Math.abs(Number(num)).toLocaleString("en-PH", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    })
-  );
-};
-
-const escapeHtml = (str) =>
-  String(str).replace(/[&<>"']/g, (ch) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[ch]));
-
-function createInitialWalletState(netBalance) {
-  return {
-    lastSyncedBalance: netBalance,
-    accounts: [
-      { id: "acc_cash", name: "Cash on Hand", type: "Cash", balance: netBalance }
-    ],
-    budgets: {
-      Food: 0,
-      Transport: 0,
-      Bills: 0,
-      Shopping: 0
-    },
-    transfers: []
-  };
-}
-
-function saveAll() {
-  localStorage.setItem("mt_dashboard_state", JSON.stringify(state));
-  localStorage.setItem("mt_wallet_state", JSON.stringify(walletState));
-}
-
-function syncStates() {
-  state =
-    JSON.parse(localStorage.getItem("mt_dashboard_state") || "null") ||
-    cloneDefaultDashboardState();
-  const netBalance = state.income - state.expenses;
-  const storedWallet = JSON.parse(localStorage.getItem("mt_wallet_state") || "null");
-
-  if (!storedWallet) {
-    walletState = createInitialWalletState(netBalance);
-    saveAll();
-    return;
-  }
-
-  walletState = storedWallet;
-  if (typeof walletState.lastSyncedBalance === "number" && walletState.lastSyncedBalance !== netBalance) {
-    const diff = netBalance - walletState.lastSyncedBalance;
-    if (walletState.accounts.length > 0) {
-      walletState.accounts[0].balance += diff;
-    }
-    walletState.lastSyncedBalance = netBalance;
-    saveAll();
-  }
-}
-
-function showToast(msg) {
-  const toast = document.getElementById("toast");
-  toast.textContent = msg;
-  toast.classList.remove("hidden");
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => toast.classList.add("hidden"), 2300);
-}
-
-function populateWalletSelects() {
-  const optionsHtml = walletState.accounts
-    .map(
-      (acc) =>
-        `<option value="${acc.id}">${escapeHtml(acc.name)} (${formatPeso(acc.balance)})</option>`
-    )
-    .join("");
-
-  const txWallet = document.getElementById("txWallet");
-  const fromWallet = document.getElementById("fromWallet");
-  const toWallet = document.getElementById("toWallet");
-
-  txWallet.innerHTML = optionsHtml;
-  fromWallet.innerHTML = optionsHtml;
-  toWallet.innerHTML = optionsHtml;
-
-  if (walletState.accounts.length > 1) {
-    fromWallet.selectedIndex = 0;
-    toWallet.selectedIndex = 1;
-  }
-}
-
-function renderHeroAndAccounts() {
-  const totalFunds = walletState.accounts.reduce((sum, acc) => sum + acc.balance, 0);
-  const count = walletState.accounts.length;
-
-  document.getElementById("totalWalletBalance").textContent = balanceHidden
-    ? "₱ ••••••"
-    : formatPeso(totalFunds);
-
-  document.getElementById("activeWalletsCount").textContent =
-    count === 1 ? "1 Account" : `${count} Accounts`;
-
-  const totalBudget = Object.values(walletState.budgets).reduce((s, v) => s + Number(v || 0), 0);
-  const totalSpent = Object.keys(CATEGORY_META).reduce(
-    (s, cat) => s + (state.categories[cat] || 0),
-    0
-  );
-  const remaining = totalBudget - totalSpent;
-
-  const budgetTitleEl = document.getElementById("budgetRemainingTitle");
-  const budgetValEl = document.getElementById("budgetRemainingValue");
-  const budgetIconEl = document.getElementById("budgetPillIcon");
-
-  if (remaining >= 0) {
-    budgetTitleEl.textContent = "Budget Left";
-    budgetValEl.textContent = balanceHidden ? "₱ ••••" : formatPeso(remaining);
-    budgetValEl.className = "summary-value income-text";
-    budgetIconEl.className = "summary-icon income-icon";
-  } else {
-    budgetTitleEl.textContent = "Over Budget";
-    budgetValEl.textContent = balanceHidden ? "₱ ••••" : formatPeso(Math.abs(remaining));
-    budgetValEl.className = "summary-value expense-text";
-    budgetIconEl.className = "summary-icon expense-icon";
-  }
-
-  const positiveSum = walletState.accounts.reduce(
-    (s, acc) => s + Math.max(0, acc.balance),
-    0
-  );
-
-  document.getElementById("walletAccountsList").innerHTML = walletState.accounts
-    .map((acc) => {
-      const iconMeta = ACCOUNT_ICONS[acc.type] || ACCOUNT_ICONS["E-Wallet"];
-      const share =
-        positiveSum > 0 && acc.balance > 0
-          ? `${Math.round((acc.balance / positiveSum) * 100)}% of funds`
-          : "0% of funds";
-
-      return `
-        <li class="account-item">
-          <div class="account-left">
-            <span class="account-badge ${iconMeta.badgeClass}" aria-hidden="true">${iconMeta.svg}</span>
-            <div>
-              <p class="account-name">${escapeHtml(acc.name)}</p>
-              <p class="account-meta">${escapeHtml(acc.type)} • ${share}</p>
-            </div>
-          </div>
-          <strong class="account-balance">
-            ${balanceHidden ? "₱ ••••••" : formatPeso(acc.balance)}
-          </strong>
-        </li>
-      `;
-    })
-    .join("");
-}
-
-function renderBudgets() {
-  const categories = Object.keys(CATEGORY_META);
-  const totalBudget = categories.reduce((s, c) => s + (walletState.budgets[c] || 0), 0);
-  const totalSpent = categories.reduce((s, c) => s + (state.categories[c] || 0), 0);
-  const overallPct = totalBudget > 0 ? Math.round((totalSpent / totalBudget) * 100) : 0;
-
-  const savedSettings = JSON.parse(localStorage.getItem("mt_settings") || "null");
-  const budgetAlertsEnabled = savedSettings ? savedSettings.budgetAlerts !== false : true;
-
-  document.getElementById("budgetOverviewText").textContent =
-    `${formatPeso(totalSpent)} of ${formatPeso(totalBudget)} used`;
-  document.getElementById("budgetOverviewPct").textContent = `${overallPct}%`;
-  document.getElementById("budgetOverviewFill").style.width =
-    `${Math.min(100, Math.max(0, overallPct))}%`;
-
-  document.getElementById("budgetCategoryList").innerHTML = categories
-    .map((cat) => {
-      const meta = CATEGORY_META[cat];
-      const spent = state.categories[cat] || 0;
-      const limit = walletState.budgets[cat] || 0;
-      const pct = limit > 0 ? Math.round((spent / limit) * 100) : spent > 0 ? 100 : 0;
-      const barWidth = Math.min(100, Math.max(0, pct));
-
-      let statusClass = "ok";
-      let statusLabel = `${formatPeso(Math.max(0, limit - spent))} left`;
-      let fillClass = meta.fillClass;
-
-      if (spent > limit) {
-        statusClass = "over";
-        statusLabel = `Over by ${formatPeso(spent - limit)}`;
-        fillClass = "fill-over";
-      } else if (budgetAlertsEnabled && pct >= 85) {
-        statusClass = "warn";
-      }
-
-      return `
-        <div class="budget-row">
-          <div class="budget-row-top">
-            <div class="budget-cat-left">
-              <span class="tx-icon ${meta.iconClass}" aria-hidden="true">${meta.svg}</span>
-              <div>
-                <p class="budget-cat-name">${cat}</p>
-                <p class="budget-cat-nums">${formatPeso(spent)} / ${formatPeso(limit)}</p>
-              </div>
-            </div>
-            <span class="budget-status ${statusClass}">${statusLabel}</span>
-          </div>
-          <div class="budget-track">
-            <div class="budget-fill ${fillClass}" style="width: ${barWidth}%"></div>
+      <div class="summary-grid">
+        <div class="summary-pill">
+          <span class="summary-icon accounts-pill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+              <path d="M16 12h4"></path>
+            </svg>
+          </span>
+          <div class="summary-meta">
+            <span class="summary-title">Active Wallets</span>
+            <strong id="activeWalletsCount" class="summary-value wallet-dark-text">3 Accounts</strong>
           </div>
         </div>
-      `;
-    })
-    .join("");
-}
 
-function renderTransfers() {
-  const list = document.getElementById("transferHistoryList");
-  if (!walletState.transfers || walletState.transfers.length === 0) {
-    list.innerHTML = `<li class="empty-state">No transfers yet. Tap 'Transfer Funds' above.</li>`;
-    return;
-  }
-
-  list.innerHTML = walletState.transfers
-    .slice(0, 4)
-    .map(
-      (tr) => `
-        <li class="transfer-item">
-          <div class="transfer-left">
-            <span class="transfer-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="17 1 21 5 17 9"></polyline>
-                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-                <polyline points="7 23 3 19 7 15"></polyline>
-                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
-              </svg>
-            </span>
-            <div>
-              <p class="transfer-route">${escapeHtml(tr.from)} &rarr; ${escapeHtml(tr.to)}</p>
-              <p class="transfer-sub">${escapeHtml(tr.note || "Wallet transfer")} • ${escapeHtml(tr.date)}</p>
-            </div>
+        <div class="summary-pill">
+          <span id="budgetPillIcon" class="summary-icon income-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20"></path>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </span>
+          <div class="summary-meta">
+            <span id="budgetRemainingTitle" class="summary-title">Budget Left</span>
+            <strong id="budgetRemainingValue" class="summary-value income-text">₱6,500.00</strong>
           </div>
-          <span class="transfer-amt">${balanceHidden ? "₱ ••••" : formatPeso(tr.amount)}</span>
-        </li>
-      `
-    )
-    .join("");
-}
+        </div>
+      </div>
+    </section>
 
-function renderAll() {
-  renderHeroAndAccounts();
-  renderBudgets();
-  renderTransfers();
-  populateWalletSelects();
-}
+    <!-- Quick Action Pills -->
+    <div class="wallet-actions">
+      <button type="button" id="openTransferBtn" class="action-pill-btn">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="17 1 21 5 17 9"></polyline>
+          <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+          <polyline points="7 23 3 19 7 15"></polyline>
+          <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+        </svg>
+        <span>Transfer Funds</span>
+      </button>
 
-// Eye Visibility Toggle
-document.getElementById("toggleWalletEyeBtn").addEventListener("click", () => {
-  balanceHidden = !balanceHidden;
-  document.getElementById("walletEyeOpen").classList.toggle("hidden", balanceHidden);
-  document.getElementById("walletEyeClosed").classList.toggle("hidden", !balanceHidden);
-  renderAll();
-});
+      <button type="button" id="openAccountBtn" class="action-pill-btn">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Add Account</span>
+      </button>
+    </div>
 
-// Modal Helper
-function wireModal(modalId, openBtnIds, closeBtnId, onOpen, onClose) {
-  const modal = document.getElementById(modalId);
-  openBtnIds.forEach((id) => {
-    document.getElementById(id).addEventListener("click", () => {
-      if (onOpen) onOpen();
-      modal.classList.remove("hidden");
-    });
-  });
-  document.getElementById(closeBtnId).addEventListener("click", () => {
-    modal.classList.add("hidden");
-    if (onClose) onClose();
-  });
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) {
-      modal.classList.add("hidden");
-      if (onClose) onClose();
-    }
-  });
-  return modal;
-}
+    <!-- My Accounts List -->
+    <section class="wallet-card" aria-label="My accounts">
+      <div class="card-header">
+        <h2 class="section-title">My Accounts</h2>
+        <span id="accountsSubtitle" class="spending-total">Synced with balance</span>
+      </div>
 
-// 1. Quick Add Transaction Modal
-const txForm = document.getElementById("txForm");
-const txCategory = document.getElementById("txCategory");
+      <ul id="walletAccountsList" class="accounts-list"></ul>
+    </section>
 
-function resetTxModal() {
-  txForm.reset();
-  selectedTxType = "expense";
-  document.querySelectorAll(".type-btn").forEach((b) => {
-    b.classList.toggle("active", b.dataset.type === "expense");
-  });
-  txCategory.classList.remove("hidden");
-}
+    <!-- Monthly Budgets Card -->
+    <section class="wallet-card" aria-label="Monthly category budgets">
+      <div class="card-header">
+        <h2 class="section-title">Monthly Budgets</h2>
+        <button type="button" id="openBudgetModalBtn" class="text-action-btn">Edit Limits</button>
+      </div>
 
-const addModal = wireModal(
-  "addModal",
-  ["openAddModalBtn"],
-  "closeModalBtn",
-  () => {
-    populateWalletSelects();
-  },
-  resetTxModal
-);
+      <div class="overall-budget-box">
+        <div class="overall-budget-top">
+          <span id="budgetOverviewText" class="overall-budget-label">₱7,500.00 of ₱14,000.00 used</span>
+          <strong id="budgetOverviewPct" class="overall-budget-pct">54%</strong>
+        </div>
+        <div class="budget-track overall-track">
+          <div id="budgetOverviewFill" class="budget-fill fill-overall"></div>
+        </div>
+      </div>
 
-document.querySelectorAll(".type-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".type-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    selectedTxType = btn.dataset.type;
-    txCategory.classList.toggle("hidden", selectedTxType === "income");
-  });
-});
+      <div id="budgetCategoryList" class="budget-list"></div>
+    </section>
 
-txForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const title = document.getElementById("txTitle").value.trim();
-  const amount = parseFloat(document.getElementById("txAmount").value);
-  const walletId = document.getElementById("txWallet").value;
-  const category = selectedTxType === "income" ? "Income" : txCategory.value;
+    <!-- Recent Transfers Log -->
+    <section class="wallet-card" aria-label="Recent wallet transfers">
+      <div class="card-header">
+        <h2 class="section-title">Recent Transfers</h2>
+        <span class="spending-total">Internal moves</span>
+      </div>
 
-  if (!title || isNaN(amount) || amount <= 0) return;
+      <ul id="transferHistoryList" class="transfer-list"></ul>
+    </section>
+  </div>
 
-  const targetAcc = walletState.accounts.find((a) => a.id === walletId) || walletState.accounts[0];
+  <!-- Floating Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button type="button" class="nav-item" data-nav="home" aria-label="Home">
+      <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor">
+        <path d="M12.71 2.29a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 .71 1.71H4v7a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-5h4v5a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7h1a1 1 0 0 0 .71-1.71z" />
+      </svg>
+    </button>
 
-  if (selectedTxType === "income") {
-    state.income += amount;
-    if (targetAcc) targetAcc.balance += amount;
-  } else {
-    state.expenses += amount;
-    state.categories[category] = (state.categories[category] || 0) + amount;
-    if (targetAcc) targetAcc.balance -= amount;
-  }
+    <button type="button" class="nav-item" data-nav="analytics" aria-label="Analytics">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3v18h18"></path>
+        <line x1="8" y1="17" x2="8" y2="11"></line>
+        <line x1="13" y1="17" x2="13" y2="7"></line>
+        <line x1="18" y1="17" x2="18" y2="13"></line>
+      </svg>
+    </button>
 
-  state.transactions.unshift({
-    id: Date.now(),
-    title,
-    date: "Just now",
-    amount,
-    type: selectedTxType,
-    category
-  });
+    <button type="button" id="openAddModalBtn" class="fab-add" aria-label="Add transaction">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
 
-  walletState.lastSyncedBalance = state.income - state.expenses;
-  saveAll();
-  renderAll();
-  resetTxModal();
-  addModal.classList.add("hidden");
-  showToast(`Saved to ${targetAcc ? targetAcc.name : "Wallet"}!`);
-});
+    <button type="button" class="nav-item active" data-nav="wallet" aria-label="Wallet">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+        <path d="M16 12h6"></path>
+      </svg>
+    </button>
 
-// 2. Transfer Funds Modal
-const transferForm = document.getElementById("transferForm");
-const transferModal = wireModal("transferModal", ["openTransferBtn"], "closeTransferBtn", () => {
-  populateWalletSelects();
-});
+    <button type="button" class="nav-item" data-nav="profile" aria-label="Profile">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+    </button>
+  </nav>
 
-transferForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const fromId = document.getElementById("fromWallet").value;
-  const toId = document.getElementById("toWallet").value;
-  const amount = parseFloat(document.getElementById("transferAmount").value);
-  const note = document.getElementById("transferNote").value.trim();
+  <!-- 1. Quick Add Transaction Modal -->
+  <div id="addModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Transaction</h3>
+        <button type="button" id="closeModalBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
 
-  if (fromId === toId) {
-    showToast("Please choose two different accounts.");
-    return;
-  }
+      <form id="txForm" class="tx-form">
+        <div class="type-switch">
+          <button type="button" class="type-btn active" data-type="expense">Expense</button>
+          <button type="button" class="type-btn" data-type="income">Income</button>
+        </div>
 
-  if (isNaN(amount) || amount <= 0) return;
+        <input
+          type="text"
+          id="txTitle"
+          class="sheet-input"
+          placeholder="Description (e.g., Groceries, Salary)"
+          required
+        />
 
-  const fromAcc = walletState.accounts.find((a) => a.id === fromId);
-  const toAcc = walletState.accounts.find((a) => a.id === toId);
+        <input
+          type="number"
+          id="txAmount"
+          class="sheet-input"
+          placeholder="Amount in ₱ (e.g., 350)"
+          min="1"
+          step="0.01"
+          required
+        />
 
-  if (!fromAcc || !toAcc) return;
+        <select id="txWallet" class="sheet-input" aria-label="Select wallet account"></select>
 
-  if (amount > fromAcc.balance) {
-    showToast(`Insufficient funds in ${fromAcc.name}.`);
-    return;
-  }
+        <select id="txCategory" class="sheet-input" aria-label="Select expense category">
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Bills">Bills</option>
+          <option value="Shopping">Shopping</option>
+        </select>
 
-  fromAcc.balance -= amount;
-  toAcc.balance += amount;
+        <button type="submit" class="save-tx-btn">Save Transaction</button>
+      </form>
+    </div>
+  </div>
 
-  walletState.transfers.unshift({
-    id: Date.now(),
-    from: fromAcc.name,
-    to: toAcc.name,
-    amount,
-    note: note || "Wallet transfer",
-    date: "Just now"
-  });
+  <!-- 2. Transfer Funds Modal -->
+  <div id="transferModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="transferModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="transferModalTitle">Transfer Funds</h3>
+        <button type="button" id="closeTransferBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
 
-  saveAll();
-  renderAll();
-  transferForm.reset();
-  transferModal.classList.add("hidden");
-  showToast(`Transferred ${formatPeso(amount)} to ${toAcc.name}!`);
-});
+      <form id="transferForm" class="tx-form">
+        <label class="field-label" for="fromWallet">From Account</label>
+        <select id="fromWallet" class="sheet-input"></select>
 
-// 3. Add New Wallet Account Modal
-const accountForm = document.getElementById("accountForm");
-const accountModal = wireModal(
-  "accountModal",
-  ["openAccountBtn", "openAccountModalTopBtn"],
-  "closeAccountBtn"
-);
+        <label class="field-label" for="toWallet">To Account</label>
+        <select id="toWallet" class="sheet-input"></select>
 
-accountForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = document.getElementById("accName").value.trim();
-  const type = document.getElementById("accType").value;
-  const openingBalance = parseFloat(document.getElementById("accBalance").value);
+        <input
+          type="number"
+          id="transferAmount"
+          class="sheet-input"
+          placeholder="Amount in ₱ (e.g., 1000)"
+          min="1"
+          step="0.01"
+          required
+        />
 
-  if (!name || isNaN(openingBalance) || openingBalance < 0) return;
+        <input
+          type="text"
+          id="transferNote"
+          class="sheet-input"
+          placeholder="Note (optional, e.g., Cash-in)"
+        />
 
-  walletState.accounts.push({
-    id: "acc_" + Date.now(),
-    name,
-    type,
-    balance: openingBalance
-  });
+        <button type="submit" class="save-tx-btn">Confirm Transfer</button>
+      </form>
+    </div>
+  </div>
 
-  if (openingBalance > 0) {
-    state.income += openingBalance;
-    state.transactions.unshift({
-      id: Date.now(),
-      title: `${name} Opening Balance`,
-      date: "Just now",
-      amount: openingBalance,
-      type: "income",
-      category: "Income"
-    });
-    walletState.lastSyncedBalance = state.income - state.expenses;
-  }
+  <!-- 3. Add New Wallet Account Modal -->
+  <div id="accountModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="accountModalTitle">Add Wallet Account</h3>
+        <button type="button" id="closeAccountBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
 
-  saveAll();
-  renderAll();
-  accountForm.reset();
-  accountModal.classList.add("hidden");
-  showToast(`${name} added to your wallets!`);
-});
+      <form id="accountForm" class="tx-form">
+        <input
+          type="text"
+          id="accName"
+          class="sheet-input"
+          placeholder="Account Name (e.g., Maya, BDO, Emergency)"
+          required
+        />
 
-// 4. Edit Monthly Budgets Modal
-const budgetForm = document.getElementById("budgetForm");
-const budgetModal = wireModal("budgetModal", ["openBudgetModalBtn"], "closeBudgetBtn", () => {
-  document.getElementById("budgetFood").value = walletState.budgets.Food || 0;
-  document.getElementById("budgetTransport").value = walletState.budgets.Transport || 0;
-  document.getElementById("budgetBills").value = walletState.budgets.Bills || 0;
-  document.getElementById("budgetShopping").value = walletState.budgets.Shopping || 0;
-});
+        <select id="accType" class="sheet-input" aria-label="Account type">
+          <option value="E-Wallet">E-Wallet</option>
+          <option value="Bank">Bank Account</option>
+          <option value="Cash">Cash</option>
+          <option value="Savings">Savings Vault</option>
+        </select>
 
-budgetForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  walletState.budgets = {
-    Food: Math.max(0, parseFloat(document.getElementById("budgetFood").value) || 0),
-    Transport: Math.max(0, parseFloat(document.getElementById("budgetTransport").value) || 0),
-    Bills: Math.max(0, parseFloat(document.getElementById("budgetBills").value) || 0),
-    Shopping: Math.max(0, parseFloat(document.getElementById("budgetShopping").value) || 0)
-  };
+        <input
+          type="number"
+          id="accBalance"
+          class="sheet-input"
+          placeholder="Opening Balance in ₱ (0 if transferring later)"
+          min="0"
+          step="0.01"
+          required
+        />
 
-  saveAll();
-  renderAll();
-  budgetModal.classList.add("hidden");
-  showToast("Monthly budget limits updated!");
-});
+        <button type="submit" class="save-tx-btn">Create Account</button>
+      </form>
+    </div>
+  </div>
 
-// Bottom Navigation Bar Links
-document.querySelectorAll(".nav-item").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const target = btn.dataset.nav;
-    if (target === "home") {
-      window.location.href = "dashboard.html";
-    } else if (target === "analytics") {
-      window.location.href = "analytics.html";
-    } else if (target === "profile") {
-      window.location.href = "profile.html";
-    }
-  });
-});
+  <!-- 4. Edit Monthly Budgets Modal -->
+  <div id="budgetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="budgetModalTitle">Edit Monthly Budgets</h3>
+        <button type="button" id="closeBudgetBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
 
-window.addEventListener("pageshow", () => {
-  syncStates();
-  renderAll();
-});
+      <form id="budgetForm" class="tx-form">
+        <div class="budget-input-grid">
+          <div>
+            <label class="field-label" for="budgetFood">Food (₱)</label>
+            <input type="number" id="budgetFood" class="sheet-input full-width" min="0" step="50" required />
+          </div>
+          <div>
+            <label class="field-label" for="budgetTransport">Transport (₱)</label>
+            <input type="number" id="budgetTransport" class="sheet-input full-width" min="0" step="50" required />
+          </div>
+          <div>
+            <label class="field-label" for="budgetBills">Bills (₱)</label>
+            <input type="number" id="budgetBills" class="sheet-input full-width" min="0" step="50" required />
+          </div>
+          <div>
+            <label class="field-label" for="budgetShopping">Shopping (₱)</label>
+            <input type="number" id="budgetShopping" class="sheet-input full-width" min="0" step="50" required />
+          </div>
+        </div>
 
-syncStates();
-renderAll();
+        <button type="submit" class="save-tx-btn">Save Budget Limits</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/cloud-sync.js"></script>
+  <script src="js/wallet.js"></script>
+</body>
+</html>

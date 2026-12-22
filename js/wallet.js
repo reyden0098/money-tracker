@@ -1,46 +1,13 @@
 const DEFAULT_DASHBOARD_STATE = {
-  income: 32000,
-  expenses: 7500,
+  income: 0,
+  expenses: 0,
   categories: {
-    Food: 2850,
-    Transport: 1650,
-    Bills: 3000,
+    Food: 0,
+    Transport: 0,
+    Bills: 0,
     Shopping: 0
   },
-  transactions: [
-    {
-      id: 1,
-      title: "Jollibee Food Delivery",
-      date: "Today, 12:30 PM",
-      amount: 380,
-      type: "expense",
-      category: "Food"
-    },
-    {
-      id: 2,
-      title: "Grab Ride",
-      date: "Yesterday, 6:15 PM",
-      amount: 220,
-      type: "expense",
-      category: "Transport"
-    },
-    {
-      id: 3,
-      title: "Meralco Electricity",
-      date: "Dec 10, 2026",
-      amount: 4200,
-      type: "expense",
-      category: "Bills"
-    },
-    {
-      id: 4,
-      title: "Freelance Pay",
-      date: "Dec 05, 2026",
-      amount: 15000,
-      type: "income",
-      category: "Income"
-    }
-  ]
+  transactions: []
 };
 
 const ACCOUNT_ICONS = {
@@ -117,33 +84,18 @@ const escapeHtml = (str) =>
   }[ch]));
 
 function createInitialWalletState(netBalance) {
-  const gcash = netBalance >= 9000 ? 6200 : 0;
-  const cash = netBalance >= 9000 ? 2800 : 0;
-  const bpi = netBalance - gcash - cash;
-
   return {
     lastSyncedBalance: netBalance,
     accounts: [
-      { id: "acc_bpi", name: "BPI Savings", type: "Bank", balance: bpi },
-      { id: "acc_gcash", name: "GCash", type: "E-Wallet", balance: gcash },
-      { id: "acc_cash", name: "Cash on Hand", type: "Cash", balance: cash }
+      { id: "acc_cash", name: "Cash on Hand", type: "Cash", balance: netBalance }
     ],
     budgets: {
-      Food: 4500,
-      Transport: 2500,
-      Bills: 4500,
-      Shopping: 2500
+      Food: 0,
+      Transport: 0,
+      Bills: 0,
+      Shopping: 0
     },
-    transfers: [
-      {
-        id: 1,
-        from: "BPI Savings",
-        to: "GCash",
-        amount: 2000,
-        note: "Weekly e-wallet top-up",
-        date: "Dec 14, 2026"
-      }
-    ]
+    transfers: []
   };
 }
 
