@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile &amp; Settings | Money Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/profile.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="profile-header">
+      <div class="header-left">
+        <a href="dashboard.html" class="icon-circle-btn" aria-label="Back to Dashboard">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </a>
+        <div>
+          <h1 class="page-title">Profile &amp; Settings</h1>
+          <p class="greeting-sub">Personalize your money tracker.</p>
+        </div>
+      </div>
+
+      <button type="button" id="openEditProfileTopBtn" class="icon-circle-btn" title="Edit profile" aria-label="Edit profile">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Gradient Profile Hero Card -->
+    <section class="balance-card profile-hero" aria-label="User profile summary">
+      <div class="profile-identity">
+        <div class="profile-avatar" aria-hidden="true">
+          <span id="avatarInitials">U</span>
+        </div>
+        <div class="profile-info">
+          <span id="profileBadgeText" class="member-badge">Personal Account</span>
+          <h2 id="profileDisplayName" class="profile-name">User</h2>
+          <p id="profileDisplayEmail" class="profile-email">user@moneytracker.app</p>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-pill">
+          <span class="summary-icon networth-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+              <path d="M16 12h4"></path>
+            </svg>
+          </span>
+          <div class="summary-meta">
+            <span class="summary-title">Net Balance</span>
+            <strong id="heroNetWorth" class="summary-value profile-dark-text">₱24,500.00</strong>
+          </div>
+        </div>
+
+        <div class="summary-pill">
+          <span class="summary-icon activity-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </span>
+          <div class="summary-meta">
+            <span class="summary-title">Activity</span>
+            <strong id="heroTxCount" class="summary-value profile-dark-text">4 Entries</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Monthly Savings Goal Card -->
+    <section class="settings-card" aria-label="Monthly savings goal">
+      <div class="card-header">
+        <h2 class="section-title">Monthly Savings Goal</h2>
+        <button type="button" id="openGoalModalBtn" class="text-action-btn">Edit Goal</button>
+      </div>
+
+      <div class="goal-box">
+        <div class="goal-top">
+          <span id="goalProgressText" class="goal-nums">₱24,500.00 of ₱30,000.00</span>
+          <strong id="goalProgressPct" class="goal-pct">82%</strong>
+        </div>
+        <div class="goal-track">
+          <div id="goalProgressFill" class="goal-fill"></div>
+        </div>
+        <p id="goalStatusNote" class="goal-note">₱5,500.00 more to hit your monthly target.</p>
+      </div>
+    </section>
+
+    <!-- Account & Security -->
+    <section class="settings-card" aria-label="Account and security settings">
+      <h2 class="group-heading">Account &amp; Security</h2>
+
+      <div class="settings-list">
+        <button type="button" id="openEditProfileRowBtn" class="setting-row">
+          <div class="setting-left">
+            <span class="setting-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <div class="setting-text">
+              <span class="setting-title">Edit Personal Info</span>
+              <span class="setting-sub">Update your display name &amp; email</span>
+            </div>
+          </div>
+          <span class="chevron" aria-hidden="true">&rsaquo;</span>
+        </button>
+
+        <button type="button" id="openPasswordRowBtn" class="setting-row">
+          <div class="setting-left">
+            <span class="setting-icon icon-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <div class="setting-text">
+              <span class="setting-title">Change Password</span>
+              <span class="setting-sub">Keep your local account secure</span>
+            </div>
+          </div>
+          <span class="chevron" aria-hidden="true">&rsaquo;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- App Preferences -->
+    <section class="settings-card" aria-label="App preferences">
+      <h2 class="group-heading">Preferences</h2>
+
+      <div class="settings-list">
+        <label class="setting-row toggle-row" for="toggleBudgetAlerts">
+          <div class="setting-left">
+            <span class="setting-icon icon-orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </span>
+            <div class="setting-text">
+              <span class="setting-title">Budget Limit Alerts</span>
+              <span class="setting-sub">Warn when spending reaches 85%</span>
+            </div>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="toggleBudgetAlerts" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="setting-row toggle-row" for="toggleDailyReminder">
+          <div class="setting-left">
+            <span class="setting-icon icon-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15 15"></polyline>
+              </svg>
+            </span>
+            <div class="setting-text">
+              <span class="setting-title">Daily Log Reminder</span>
+              <span class="setting-sub">Evening prompt to record expenses</span>
+            </div>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="toggleDailyReminder" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="setting-row toggle-row" for="togglePrivacyMode">
+          <div class="setting-left">
+            <span class="setting-icon icon-pink" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </span>
+            <div class="setting-text">
+              <span class="setting-title">Hide Net Balance Here</span>
+              <span class="setting-sub">Mask amount on your profile card</span>
+            </div>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="togglePrivacyMode" />
+            <span class="slider"></span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Data & Backup -->
+    <section class="settings-card" aria-label="Data and backup">
+      <h2 class="group-heading">Data &amp; Backup</h2>
+
+      <div class="settings-list">
+        <button type="button" id="exportBackupBtn" class="setting-row">
+          <div class="setting-left">
+            <span class="setting-icon icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </span>
+            <div class="setting-text">
+              <span class="setting-title">Export JSON Backup</span>
+              <span class="setting-sub">Download wallets, budgets &amp; records</span>
+            </div>
+          </div>
+          <span class="chevron" aria-hidden="true">&rsaquo;</span>
+        </button>
+
+        <button type="button" id="importBackupBtn" class="setting-row">
+          <div class="setting-left">
+            <span class="setting-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </span>
+            <div class="setting-text">
+              <span class="setting-title">Restore from Backup</span>
+              <span class="setting-sub">Import a saved .json backup file</span>
+            </div>
+          </div>
+          <span class="chevron" aria-hidden="true">&rsaquo;</span>
+        </button>
+        <input type="file" id="importFileInput" class="hidden" accept=".json,application/json" />
+
+        <button type="button" id="resetDataBtn" class="setting-row">
+          <div class="setting-left">
+            <span class="setting-icon icon-red" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+              </svg>
+            </span>
+            <div class="setting-text">
+              <span class="setting-title danger-text">Reset Demo Data</span>
+              <span class="setting-sub">Restore default sample transactions</span>
+            </div>
+          </div>
+          <span class="chevron" aria-hidden="true">&rsaquo;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Sign Out Pill Button -->
+    <button type="button" id="signOutBtn" class="signout-btn">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <polyline points="16 17 21 12 16 7"></polyline>
+        <line x1="21" y1="12" x2="9" y2="12"></line>
+      </svg>
+      <span>Sign Out</span>
+    </button>
+  </div>
+
+  <!-- Floating Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button type="button" class="nav-item" data-nav="home" aria-label="Home">
+      <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor">
+        <path d="M12.71 2.29a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 .71 1.71H4v7a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-5h4v5a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7h1a1 1 0 0 0 .71-1.71z" />
+      </svg>
+    </button>
+
+    <button type="button" class="nav-item" data-nav="analytics" aria-label="Analytics">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3v18h18"></path>
+        <line x1="8" y1="17" x2="8" y2="11"></line>
+        <line x1="13" y1="17" x2="13" y2="7"></line>
+        <line x1="18" y1="17" x2="18" y2="13"></line>
+      </svg>
+    </button>
+
+    <button type="button" id="openAddModalBtn" class="fab-add" aria-label="Add transaction">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+
+    <button type="button" class="nav-item" data-nav="wallet" aria-label="Wallet">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+        <path d="M16 12h6"></path>
+      </svg>
+    </button>
+
+    <button type="button" class="nav-item active" data-nav="profile" aria-label="Profile">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- 1. Edit Personal Info Modal -->
+  <div id="editProfileModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="editProfileTitle">Edit Personal Info</h3>
+        <button type="button" id="closeEditProfileBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="editProfileForm" class="tx-form">
+        <label class="field-label" for="profileNameInput">Display Name (shown on Dashboard)</label>
+        <input
+          type="text"
+          id="profileNameInput"
+          class="sheet-input"
+          placeholder="e.g., Juan"
+          maxlength="32"
+          required
+        />
+
+        <label class="field-label" for="profileEmailInput">Email Address</label>
+        <input
+          type="email"
+          id="profileEmailInput"
+          class="sheet-input"
+          placeholder="you@example.com"
+          required
+        />
+
+        <button type="submit" class="save-tx-btn">Save Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Change Password Modal -->
+  <div id="passwordModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="passwordModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="passwordModalTitle">Change Password</h3>
+        <button type="button" id="closePasswordBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="passwordForm" class="tx-form">
+        <div id="currentPassGroup" class="field-stack">
+          <label class="field-label" for="currentPassInput">Current Password</label>
+          <input
+            type="password"
+            id="currentPassInput"
+            class="sheet-input"
+            placeholder="Enter current password"
+          />
+        </div>
+
+        <label class="field-label" for="newPassInput">New Password</label>
+        <input
+          type="password"
+          id="newPassInput"
+          class="sheet-input"
+          placeholder="At least 6 characters"
+          required
+        />
+
+        <label class="field-label" for="confirmNewPassInput">Confirm New Password</label>
+        <input
+          type="password"
+          id="confirmNewPassInput"
+          class="sheet-input"
+          placeholder="Re-enter new password"
+          required
+        />
+
+        <button type="submit" class="save-tx-btn">Update Password</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Monthly Savings Goal Modal -->
+  <div id="goalModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="goalModalTitle">Monthly Savings Goal</h3>
+        <button type="button" id="closeGoalBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="goalForm" class="tx-form">
+        <label class="field-label" for="goalAmountInput">Target Monthly Net Savings (₱)</label>
+        <input
+          type="number"
+          id="goalAmountInput"
+          class="sheet-input"
+          placeholder="e.g., 30000"
+          min="100"
+          step="100"
+          required
+        />
+
+        <button type="submit" class="save-tx-btn">Save Goal</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Quick Add Transaction Modal -->
+  <div id="addModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Transaction</h3>
+        <button type="button" id="closeModalBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="txForm" class="tx-form">
+        <div class="type-switch">
+          <button type="button" class="type-btn active" data-type="expense">Expense</button>
+          <button type="button" class="type-btn" data-type="income">Income</button>
+        </div>
+
+        <input
+          type="text"
+          id="txTitle"
+          class="sheet-input"
+          placeholder="Description (e.g., Coffee, Salary)"
+          required
+        />
+
+        <input
+          type="number"
+          id="txAmount"
+          class="sheet-input"
+          placeholder="Amount in ₱ (e.g., 250)"
+          min="1"
+          step="0.01"
+          required
+        />
+
+        <select id="txCategory" class="sheet-input">
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Bills">Bills</option>
+          <option value="Shopping">Shopping</option>
+        </select>
+
+        <button type="submit" class="save-tx-btn">Save Transaction</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/cloud-sync.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

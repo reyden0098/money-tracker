@@ -1,0 +1,293 @@
+:root {
+  --bg-gradient: linear-gradient(115deg, #3b69f7 0%, #9b61da 52%, #ff56a6 100%);
+  --title-gradient: linear-gradient(90deg, #4168e3 0%, #b753c3 100%);
+  --pill-bg: #ffffff;
+  --pill-bg-hover: #f7f9ff;
+  --pill-bg-active: #eef2ff;
+  --pill-border: #d8dff0;
+  --pill-border-hover: #b8c4e6;
+  --pill-text: #2d3a56;
+  --placeholder-text: #7b849b;
+  --input-text: #182238;
+  --muted-text: #6e7185;
+  --card-bg: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 365px;
+  background: var(--card-bg);
+  border-radius: 28px;
+  padding: 42px 32px 36px;
+  box-shadow:
+    0 22px 48px rgba(22, 18, 62, 0.22),
+    0 4px 12px rgba(22, 18, 62, 0.08);
+  text-align: center;
+  animation: cardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.auth-card.shake {
+  animation: shakeCard 0.36s ease;
+}
+
+@keyframes shakeCard {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.auth-header {
+  margin-bottom: 28px;
+}
+
+.brand-title {
+  font-size: 2.05rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  background: var(--title-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-subtitle {
+  font-size: 0.76rem;
+  color: var(--muted-text);
+  margin-top: 3px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.input-group {
+  position: relative;
+  width: 100%;
+}
+
+.pill-input {
+  width: 100%;
+  height: 46px;
+  border: 1.5px solid var(--pill-border);
+  border-radius: 999px;
+  background: var(--pill-bg);
+  padding: 0 20px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--input-text);
+  outline: none;
+  box-shadow: 0 2px 6px rgba(24, 34, 56, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.pill-input.has-toggle {
+  padding-right: 46px;
+}
+
+.pill-input::placeholder {
+  color: var(--placeholder-text);
+  opacity: 1;
+}
+
+.pill-input:hover {
+  border-color: var(--pill-border-hover);
+}
+
+.pill-input:focus {
+  border-color: #5b6cf9;
+  box-shadow: 0 0 0 4px rgba(91, 108, 249, 0.14);
+}
+
+.pill-input.input-error {
+  border-color: #e04677;
+  box-shadow: 0 0 0 3px rgba(224, 70, 119, 0.15);
+}
+
+/* Keep white background when Android autofills saved credentials */
+.pill-input:-webkit-autofill,
+.pill-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--input-text);
+  -webkit-box-shadow: 0 0 0 1000px var(--pill-bg) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--placeholder-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.toggle-password:hover,
+.toggle-password:active {
+  background: #f1f4fb;
+  color: var(--pill-text);
+}
+
+.hidden {
+  display: none;
+}
+
+.pill-btn {
+  width: 100%;
+  height: 46px;
+  border: 1.5px solid var(--pill-border);
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 34, 56, 0.08);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.14s ease,
+    box-shadow 0.2s ease;
+}
+
+.pill-btn:hover {
+  background: var(--pill-bg-hover);
+  border-color: var(--pill-border-hover);
+  box-shadow: 0 6px 16px rgba(24, 34, 56, 0.12);
+}
+
+.pill-btn:active {
+  background: var(--pill-bg-active);
+  transform: scale(0.985);
+  box-shadow: 0 2px 6px rgba(24, 34, 56, 0.08);
+}
+
+.pill-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.google-icon-badge {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.google-icon-badge svg {
+  width: 18px;
+  height: 18px;
+}
+
+.status-msg {
+  font-size: 0.75rem;
+  min-height: 17px;
+  margin: -5px 0 -2px;
+  color: #d9386c;
+  font-weight: 500;
+}
+
+.status-msg.success {
+  color: #19946b;
+}
+
+.auth-footer {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.switch-text {
+  font-size: 0.73rem;
+  color: var(--muted-text);
+}
+
+.text-link {
+  color: #555e9e;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  margin-left: 3px;
+  transition: color 0.18s ease;
+}
+
+.text-link:hover {
+  color: #3b69f7;
+}
+
+.divider-or {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px 0 14px;
+  font-size: 0.74rem;
+  color: var(--muted-text);
+}
+
+.divider-or::before,
+.divider-or::after {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: #e3e5ef;
+}

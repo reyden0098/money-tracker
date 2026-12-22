@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics | Money Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/analytics.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="analytics-header">
+      <div class="header-left">
+        <a href="dashboard.html" class="icon-circle-btn" aria-label="Back to Dashboard">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </a>
+        <div>
+          <h1 class="page-title">Analytics</h1>
+          <p class="greeting-sub">See where every peso goes.</p>
+        </div>
+      </div>
+
+      <button type="button" id="exportBtn" class="icon-circle-btn" title="Export CSV report" aria-label="Export CSV report">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Timeframe Switcher -->
+    <div class="period-tabs" role="tablist" aria-label="Analytics timeframe">
+      <button type="button" class="period-btn" data-period="week">This Week</button>
+      <button type="button" class="period-btn active" data-period="month">This Month</button>
+      <button type="button" class="period-btn" data-period="sixMonths">6 Months</button>
+    </div>
+
+    <!-- Hero Net Savings Card -->
+    <section class="balance-card analytics-hero" aria-label="Net savings summary">
+      <div class="balance-top">
+        <span id="netSavingsLabel" class="balance-label">MONTHLY NET SAVINGS</span>
+        <span id="savingsRateBadge" class="rate-badge">76.6% Saved</span>
+      </div>
+
+      <p id="netSavingsAmount" class="balance-amount">₱24,500.00</p>
+
+      <!-- Budget / Income Spent Progress Bar -->
+      <div class="ratio-box">
+        <div class="ratio-labels">
+          <span id="spendRatioText">23.4% of income spent</span>
+          <span id="periodIncomeLabel">₱32,000.00 income</span>
+        </div>
+        <div class="ratio-track">
+          <div id="spendRatioFill" class="ratio-fill"></div>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-pill">
+          <span class="summary-icon avg-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 15"></polyline>
+            </svg>
+          </span>
+          <div class="summary-meta">
+            <span class="summary-title">Daily Avg.</span>
+            <strong id="avgDailySpend" class="summary-value metric-dark">₱250.00</strong>
+          </div>
+        </div>
+
+        <div class="summary-pill">
+          <span class="summary-icon top-cat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </span>
+          <div class="summary-meta">
+            <span class="summary-title">Top Spend</span>
+            <strong id="topCategoryName" class="summary-value metric-dark">Bills</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Cash Flow Bar Chart -->
+    <section class="analytics-card" aria-label="Cash flow bar chart">
+      <div class="card-header">
+        <h2 class="section-title">Cash Flow</h2>
+        <div class="bar-legend">
+          <span class="bar-legend-item">
+            <i class="legend-swatch swatch-income"></i>Income
+          </span>
+          <span class="bar-legend-item">
+            <i class="legend-swatch swatch-expense"></i>Expenses
+          </span>
+        </div>
+      </div>
+
+      <div id="chartCallout" class="chart-callout" aria-live="polite"></div>
+
+      <div id="barChartGrid" class="bar-chart-grid"></div>
+    </section>
+
+    <!-- Category Breakdown Progress Bars -->
+    <section class="analytics-card" aria-label="Spending by category">
+      <div class="card-header">
+        <h2 class="section-title">Category Breakdown</h2>
+        <span id="breakdownTotalLabel" class="spending-total">₱7,500.00 total</span>
+      </div>
+
+      <div id="categoryBreakdownList" class="breakdown-list"></div>
+    </section>
+
+    <!-- Smart Financial Insight -->
+    <section class="insight-banner" aria-label="Smart spending insight">
+      <span class="insight-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18h6"></path>
+          <path d="M10 22h4"></path>
+          <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path>
+        </svg>
+      </span>
+      <p id="insightText" class="insight-text"></p>
+    </section>
+  </div>
+
+  <!-- Floating Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button type="button" class="nav-item" data-nav="home" aria-label="Home">
+      <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor">
+        <path d="M12.71 2.29a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 .71 1.71H4v7a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-5h4v5a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7h1a1 1 0 0 0 .71-1.71z" />
+      </svg>
+    </button>
+
+    <button type="button" class="nav-item active" data-nav="analytics" aria-label="Analytics">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3v18h18"></path>
+        <line x1="8" y1="17" x2="8" y2="11"></line>
+        <line x1="13" y1="17" x2="13" y2="7"></line>
+        <line x1="18" y1="17" x2="18" y2="13"></line>
+      </svg>
+    </button>
+
+    <button type="button" id="openAddModalBtn" class="fab-add" aria-label="Add transaction">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+
+    <button type="button" class="nav-item" data-nav="wallet" aria-label="Wallet">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+        <path d="M16 12h6"></path>
+      </svg>
+    </button>
+
+    <button type="button" class="nav-item" data-nav="profile" aria-label="Profile">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Quick Add Transaction Modal -->
+  <div id="addModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Transaction</h3>
+        <button type="button" id="closeModalBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="txForm" class="tx-form">
+        <div class="type-switch">
+          <button type="button" class="type-btn active" data-type="expense">Expense</button>
+          <button type="button" class="type-btn" data-type="income">Income</button>
+        </div>
+
+        <input
+          type="text"
+          id="txTitle"
+          class="sheet-input"
+          placeholder="Description (e.g., Coffee, Salary)"
+          required
+        />
+
+        <input
+          type="number"
+          id="txAmount"
+          class="sheet-input"
+          placeholder="Amount in ₱ (e.g., 250)"
+          min="1"
+          step="0.01"
+          required
+        />
+
+        <select id="txCategory" class="sheet-input">
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Bills">Bills</option>
+          <option value="Shopping">Shopping</option>
+        </select>
+
+        <button type="submit" class="save-tx-btn">Save Transaction</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/cloud-sync.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

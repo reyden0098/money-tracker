@@ -1,0 +1,310 @@
+const DEFAULT_STATE = {
+  income: 32000,
+  expenses: 7500,
+  categories: {
+    Food: 2850,
+    Transport: 1650,
+    Bills: 3000,
+    Shopping: 0
+  },
+  transactions: [
+    {
+      id: 1,
+      title: "Jollibee Food Delivery",
+      date: "Today, 12:30 PM",
+      amount: 380,
+      type: "expense",
+      category: "Food"
+    },
+    {
+      id: 2,
+      title: "Grab Ride",
+      date: "Yesterday, 6:15 PM",
+      amount: 220,
+      type: "expense",
+      category: "Transport"
+    },
+    {
+      id: 3,
+      title: "Meralco Electricity",
+      date: "Dec 10, 2026",
+      amount: 4200,
+      type: "expense",
+      category: "Bills"
+    },
+    {
+      id: 4,
+      title: "Freelance Pay",
+      date: "Dec 05, 2026",
+      amount: 15000,
+      type: "income",
+      category: "Income"
+    }
+  ]
+};
+
+const ICONS = {
+  Food: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 0 0 6 0V3"></path><line x1="7" y1="3" x2="7" y2="21"></line><path d="M18 3v18"></path><path d="M18 3c-2.5 0-4 2.5-4 6h4"></path></svg>`,
+  Transport: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"></path><circle cx="7.5" cy="17.5" r="1.5"></circle><circle cx="16.5" cy="17.5" r="1.5"></circle></svg>`,
+  Bills: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`,
+  Shopping: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>`,
+  Income: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg>`
+};
+
+const cloneDefaultState = () => JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+let state =
+  JSON.parse(localStorage.getItem("mt_dashboard_state") || "null") ||
+  cloneDefaultState();
+let activeCategory = "All";
+let balanceHidden = false;
+let showAllTransactions = false;
+let selectedTxType = "expense";
+
+const formatPeso = (num) => {
+  const sign = num < 0 ? "-" : "";
+  return (
+    sign +
+    "₱" +
+    Math.abs(Number(num)).toLocaleString("en-PH", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    })
+  );
+};
+
+function saveState() {
+  localStorage.setItem("mt_dashboard_state", JSON.stringify(state));
+}
+
+function showToast(msg) {
+  const toast = document.getElementById("toast");
+  toast.textContent = msg;
+  toast.classList.remove("hidden");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.add("hidden"), 2200);
+}
+
+function loadGreeting() {
+  const user = JSON.parse(localStorage.getItem("mt_current_user") || "null");
+  const userNameEl = document.getElementById("userName");
+  if (user && user.name && user.name !== "Google User") {
+    userNameEl.textContent = user.name;
+  } else {
+    userNameEl.textContent = "User";
+  }
+}
+
+function updateSummaryAndChart() {
+  const balance = state.income - state.expenses;
+  document.getElementById("totalBalance").textContent = balanceHidden
+    ? "₱ ••••••"
+    : formatPeso(balance);
+  document.getElementById("totalIncome").textContent = formatPeso(state.income);
+  document.getElementById("totalExpenses").textContent = formatPeso(state.expenses);
+  document.getElementById("spendingTotalLabel").textContent = `${formatPeso(state.expenses)} total`;
+  document.getElementById("donutSpentAmount").textContent = formatPeso(state.expenses);
+
+  const food = state.categories.Food || 0;
+  const transport = state.categories.Transport || 0;
+  const bills = (state.categories.Bills || 0) + (state.categories.Shopping || 0);
+  const totalCat = food + transport + bills || 1;
+
+  const pctBills = bills / totalCat;
+  const pctTransport = transport / totalCat;
+  const pctFood = food / totalCat;
+
+  document.getElementById("legendFood").textContent =
+    `${Math.round(pctFood * 100)}% • ${formatPeso(food)}`;
+  document.getElementById("legendTransport").textContent =
+    `${Math.round(pctTransport * 100)}% • ${formatPeso(transport)}`;
+  document.getElementById("legendBills").textContent =
+    `${Math.round(pctBills * 100)}% • ${formatPeso(bills)}`;
+
+  // SVG Donut Ring Math (r = 52 -> circumference = 326.73)
+  const r = 52;
+  const C = 2 * Math.PI * r;
+  const gap = 3.5;
+
+  function setSegment(id, fraction, startFraction) {
+    const el = document.getElementById(id);
+    const len = Math.max(0, fraction * C - gap);
+    el.style.strokeDasharray = `${len} ${C - len}`;
+    el.style.strokeDashoffset = `${C * (0.25 - startFraction)}`;
+  }
+
+  setSegment("segBills", pctBills, 0);
+  setSegment("segTransport", pctTransport, pctBills);
+  setSegment("segFood", pctFood, pctBills + pctTransport);
+}
+
+function renderTransactions() {
+  const list = document.getElementById("transactionList");
+  const filtered = state.transactions.filter((tx) => {
+    if (activeCategory === "All") return true;
+    return tx.category === activeCategory;
+  });
+
+  const visible = showAllTransactions ? filtered : filtered.slice(0, 4);
+
+  if (visible.length === 0) {
+    list.innerHTML = `<li class="empty-state">No transactions in ${activeCategory} yet.</li>`;
+    return;
+  }
+
+  list.innerHTML = visible
+    .map((tx) => {
+      const isIncome = tx.type === "income";
+      const iconClass = isIncome ? "income" : tx.category.toLowerCase();
+      const iconSvg = ICONS[isIncome ? "Income" : tx.category] || ICONS.Food;
+      const amountPrefix = isIncome ? "+" : "-";
+
+      return `
+        <li class="tx-item">
+          <div class="tx-left">
+            <span class="tx-icon ${iconClass}" aria-hidden="true">${iconSvg}</span>
+            <div class="tx-details">
+              <p class="tx-title">${tx.title}</p>
+              <p class="tx-date">${tx.date}</p>
+            </div>
+          </div>
+          <span class="tx-amount ${isIncome ? "positive" : ""}">
+            ${amountPrefix}${formatPeso(tx.amount)}
+          </span>
+        </li>
+      `;
+    })
+    .join("");
+}
+
+// Balance Eye Toggle
+document.getElementById("toggleBalanceBtn").addEventListener("click", () => {
+  balanceHidden = !balanceHidden;
+  document.getElementById("balanceEyeOpen").classList.toggle("hidden", balanceHidden);
+  document.getElementById("balanceEyeClosed").classList.toggle("hidden", !balanceHidden);
+  updateSummaryAndChart();
+});
+
+// Category Filter Chips
+document.querySelectorAll(".chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+    chip.classList.add("active");
+    activeCategory = chip.dataset.category;
+    renderTransactions();
+  });
+});
+
+// See All Toggle
+document.getElementById("seeAllBtn").addEventListener("click", (e) => {
+  showAllTransactions = !showAllTransactions;
+  e.currentTarget.textContent = showAllTransactions ? "Show Less" : "See All";
+  renderTransactions();
+});
+
+// Quick Add Modal Controls
+const addModal = document.getElementById("addModal");
+const txForm = document.getElementById("txForm");
+const txCategory = document.getElementById("txCategory");
+
+function resetTxModal() {
+  txForm.reset();
+  selectedTxType = "expense";
+  document.querySelectorAll(".type-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.type === "expense");
+  });
+  txCategory.classList.remove("hidden");
+}
+
+document.getElementById("openAddModalBtn").addEventListener("click", () => {
+  addModal.classList.remove("hidden");
+});
+
+document.getElementById("closeModalBtn").addEventListener("click", () => {
+  addModal.classList.add("hidden");
+  resetTxModal();
+});
+
+addModal.addEventListener("click", (e) => {
+  if (e.target === addModal) {
+    addModal.classList.add("hidden");
+    resetTxModal();
+  }
+});
+
+document.querySelectorAll(".type-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".type-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedTxType = btn.dataset.type;
+    txCategory.classList.toggle("hidden", selectedTxType === "income");
+  });
+});
+
+txForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const title = document.getElementById("txTitle").value.trim();
+  const amount = parseFloat(document.getElementById("txAmount").value);
+  const category = selectedTxType === "income" ? "Income" : txCategory.value;
+
+  if (!title || isNaN(amount) || amount <= 0) return;
+
+  if (selectedTxType === "income") {
+    state.income += amount;
+  } else {
+    state.expenses += amount;
+    state.categories[category] = (state.categories[category] || 0) + amount;
+  }
+
+  state.transactions.unshift({
+    id: Date.now(),
+    title,
+    date: "Just now",
+    amount,
+    type: selectedTxType,
+    category
+  });
+
+  saveState();
+  updateSummaryAndChart();
+  renderTransactions();
+  resetTxModal();
+  addModal.classList.add("hidden");
+  showToast("Transaction added!");
+});
+
+// Header & Bottom Nav Actions
+document.getElementById("notifBtn").addEventListener("click", () => {
+  showToast("You're on track with your monthly budget!");
+});
+
+document.getElementById("avatarBtn").addEventListener("click", () => {
+  window.location.href = "profile.html";
+});
+
+document.querySelectorAll(".nav-item").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.nav;
+    if (target === "analytics") {
+      window.location.href = "analytics.html";
+    } else if (target === "wallet") {
+      window.location.href = "wallet.html";
+    } else if (target === "profile") {
+      window.location.href = "profile.html";
+    }
+  });
+});
+
+// Keep data synced when returning from Analytics, Wallet, or Profile via Back
+window.addEventListener("pageshow", () => {
+  state =
+    JSON.parse(localStorage.getItem("mt_dashboard_state") || "null") ||
+    cloneDefaultState();
+  loadGreeting();
+  updateSummaryAndChart();
+  renderTransactions();
+});
+
+loadGreeting();
+updateSummaryAndChart();
+renderTransactions();

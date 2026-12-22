@@ -1,0 +1,395 @@
+/* Top Header */
+.profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-title {
+  font-size: 1.24rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.icon-circle-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.2px solid #e2e7f3;
+  background: #ffffff;
+  color: var(--text-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(20, 27, 45, 0.05);
+  transition: transform 0.14s ease, border-color 0.18s ease;
+}
+
+.icon-circle-btn:active {
+  transform: scale(0.95);
+}
+
+/* Profile Hero Card */
+.profile-hero {
+  padding: 20px 18px 18px;
+}
+
+.profile-identity {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.profile-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  border: 2.5px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(20, 24, 62, 0.18);
+}
+
+.profile-info {
+  min-width: 0;
+}
+
+.member-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+
+.profile-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.22;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-email {
+  font-size: 0.76rem;
+  opacity: 0.88;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.networth-icon {
+  background: #e4ecff;
+  color: var(--primary-blue);
+}
+
+.activity-icon {
+  background: #f4e5ff;
+  color: #8e54e9;
+}
+
+.profile-dark-text {
+  color: var(--text-dark);
+}
+
+/* White Settings Section Cards */
+.settings-card {
+  background: var(--card-bg);
+  border-radius: 22px;
+  padding: 18px 16px;
+  box-shadow: 0 10px 26px rgba(22, 30, 64, 0.05);
+  margin-bottom: 16px;
+}
+
+.text-action-btn {
+  border: none;
+  background: transparent;
+  color: var(--primary-blue);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Savings Goal Box */
+.goal-box {
+  background: linear-gradient(135deg, #f3f6ff 0%, #fcf2f8 100%);
+  border: 1px solid #e4eaf9;
+  border-radius: 16px;
+  padding: 13px 14px;
+}
+
+.goal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.goal-nums {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.goal-pct {
+  font-size: 0.8rem;
+  color: var(--primary-blue);
+}
+
+.goal-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.goal-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--hero-gradient);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.goal-note {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Grouped Settings Rows */
+.group-heading {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  padding: 0 2px;
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.setting-row {
+  width: 100%;
+  border: 1.2px solid #eef2fa;
+  background: #f9fbff;
+  border-radius: 16px;
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+}
+
+.setting-row:hover {
+  border-color: #dce4f5;
+  background: #f4f7ff;
+}
+
+.setting-row:active {
+  transform: scale(0.99);
+}
+
+.setting-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.setting-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-blue {
+  background: #e5edff;
+  color: #2f5cf0;
+}
+
+.icon-purple {
+  background: #f1e4ff;
+  color: #8b46e8;
+}
+
+.icon-orange {
+  background: #ffecd6;
+  color: #e87a14;
+}
+
+.icon-cyan {
+  background: #dcf5ff;
+  color: #1198d6;
+}
+
+.icon-pink {
+  background: #ffe2f1;
+  color: #e03f8d;
+}
+
+.icon-green {
+  background: #daf6e6;
+  color: #169c53;
+}
+
+.icon-red {
+  background: #ffe3e6;
+  color: #d93848;
+}
+
+.setting-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.setting-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.setting-title.danger-text {
+  color: var(--red);
+}
+
+.setting-sub {
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.chevron {
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #9ba3b8;
+  padding-right: 2px;
+}
+
+/* Native-Style Toggle Switch */
+.switch {
+  position: relative;
+  width: 44px;
+  height: 25px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #d7deed;
+  border-radius: 999px;
+  transition: background 0.22s ease;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(20, 27, 45, 0.2);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.switch input:checked + .slider {
+  background: var(--hero-gradient);
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(19px);
+}
+
+/* Sign Out Pill Button */
+.signout-btn {
+  width: 100%;
+  height: 48px;
+  border-radius: 999px;
+  border: 1.4px solid #ffd4da;
+  background: #ffffff;
+  color: var(--red);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(217, 56, 72, 0.08);
+  transition: background-color 0.18s ease, transform 0.14s ease;
+}
+
+.signout-btn:hover {
+  background: #fff5f6;
+}
+
+.signout-btn:active {
+  transform: scale(0.985);
+}
+
+/* Modal Field Helpers */
+.field-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 0 0 -6px 6px;
+}
+
+.field-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field-stack .sheet-input {
+  width: 100%;
+}

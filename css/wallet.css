@@ -1,0 +1,400 @@
+/* Top Header */
+.wallet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-title {
+  font-size: 1.24rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.icon-circle-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.2px solid #e2e7f3;
+  background: #ffffff;
+  color: var(--text-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(20, 27, 45, 0.05);
+  transition: transform 0.14s ease, border-color 0.18s ease;
+}
+
+.icon-circle-btn:active {
+  transform: scale(0.95);
+}
+
+/* Hero Summary Customizations */
+.wallet-hero {
+  margin-bottom: 14px;
+}
+
+.accounts-pill-icon {
+  background: #e6edff;
+  color: var(--primary-blue);
+}
+
+.wallet-dark-text {
+  color: var(--text-dark);
+}
+
+/* Quick Action Pills */
+.wallet-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.action-pill-btn {
+  height: 44px;
+  border-radius: 999px;
+  border: 1.3px solid #dce3f2;
+  background: #ffffff;
+  color: var(--text-dark);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(20, 28, 58, 0.05);
+  transition: transform 0.14s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.action-pill-btn svg {
+  color: var(--primary-blue);
+}
+
+.action-pill-btn:hover {
+  border-color: #b8c6ec;
+}
+
+.action-pill-btn:active {
+  transform: scale(0.98);
+}
+
+/* White Section Cards */
+.wallet-card {
+  background: var(--card-bg);
+  border-radius: 22px;
+  padding: 18px 16px 20px;
+  box-shadow: 0 10px 26px rgba(22, 30, 64, 0.05);
+  margin-bottom: 18px;
+}
+
+.text-action-btn {
+  border: none;
+  background: transparent;
+  color: var(--primary-blue);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Accounts List */
+.accounts-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 13px;
+  border-radius: 16px;
+  background: #f8faff;
+  border: 1.2px solid #edf1fa;
+}
+
+.account-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.account-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.badge-bank {
+  background: #e4ecff;
+  color: #2f5cf0;
+}
+
+.badge-ewallet {
+  background: #dcf5ff;
+  color: #0e95d8;
+}
+
+.badge-cash {
+  background: #daf6e6;
+  color: #169c53;
+}
+
+.badge-savings {
+  background: #f4e3ff;
+  color: #9346e8;
+}
+
+.account-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.account-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.account-balance {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  white-space: nowrap;
+}
+
+/* Monthly Budgets Section */
+.overall-budget-box {
+  background: linear-gradient(135deg, #f3f6ff 0%, #fcf2f8 100%);
+  border: 1px solid #e4eaf9;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.overall-budget-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.overall-budget-label {
+  font-size: 0.76rem;
+  color: #34405e;
+  font-weight: 500;
+}
+
+.overall-budget-pct {
+  font-size: 0.78rem;
+  color: var(--primary-blue);
+}
+
+.budget-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.budget-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.budget-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.budget-cat-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.budget-cat-left .tx-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.budget-cat-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.budget-cat-nums {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.budget-status {
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.budget-status.ok {
+  background: #e7f8ef;
+  color: #15944f;
+}
+
+.budget-status.warn {
+  background: #fff2df;
+  color: #d97706;
+}
+
+.budget-status.over {
+  background: #ffe4e8;
+  color: #d93848;
+}
+
+.budget-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #edf1f9;
+  overflow: hidden;
+}
+
+.overall-track {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.budget-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fill-overall {
+  background: var(--hero-gradient);
+}
+
+.fill-food {
+  background: linear-gradient(90deg, #ff9938 0%, #fb6367 100%);
+}
+
+.fill-transport {
+  background: linear-gradient(90deg, #28c1f1 0%, #1b9cd4 100%);
+}
+
+.fill-bills {
+  background: linear-gradient(90deg, #4b65f6 0%, #9651eb 100%);
+}
+
+.fill-shopping {
+  background: linear-gradient(90deg, #d652e8 0%, #f44ca2 100%);
+}
+
+.fill-over {
+  background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+}
+
+/* Recent Transfers */
+.transfer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.transfer-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.transfer-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.transfer-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #eef2ff;
+  color: var(--primary-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.transfer-route {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.transfer-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.transfer-amt {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  white-space: nowrap;
+}
+
+/* Form Helpers inside Modals */
+.field-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 0 0 -6px 6px;
+}
+
+.budget-input-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.budget-input-grid .field-label {
+  margin: 0 0 4px 6px;
+}
+
+.full-width {
+  width: 100%;
+}

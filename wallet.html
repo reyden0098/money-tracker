@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wallet | Money Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/wallet.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="wallet-header">
+      <div class="header-left">
+        <a href="dashboard.html" class="icon-circle-btn" aria-label="Back to Dashboard">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </a>
+        <div>
+          <h1 class="page-title">My Wallet</h1>
+          <p class="greeting-sub">Manage accounts &amp; monthly budgets.</p>
+        </div>
+      </div>
+
+      <button type="button" id="openAccountModalTopBtn" class="icon-circle-btn" title="Add account" aria-label="Add new wallet account">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+          <line x1="12" y1="9" x2="12" y2="15"></line>
+          <line x1="9" y1="12" x2="15" y2="12"></line>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Hero Wallet Balance Card -->
+    <section class="balance-card wallet-hero" aria-label="Total wallet summary">
+      <div class="balance-top">
+        <div class="balance-label-wrap">
+          <span class="balance-label">TOTAL WALLET BALANCE</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+            <path d="M16 12h4"></path>
+          </svg>
+        </div>
+        <button type="button" id="toggleWalletEyeBtn" class="eye-btn" aria-label="Toggle wallet balance visibility">
+          <svg id="walletEyeOpen" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <svg id="walletEyeClosed" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-7 0-11-7-11-7a18.45 18.45 0 0 1 5.06-5.94"></path>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 5c7 0 11 7 11 7a18.5 18.5 0 0 1-2.16 3.19"></path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg>
+        </button>
+      </div>
+
+      <p id="totalWalletBalance" class="balance-amount">₱24,500.00</p>
+
+      <div class="summary-grid">
+        <div class="summary-pill">
+          <span class="summary-icon accounts-pill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+              <path d="M16 12h4"></path>
+            </svg>
+          </span>
+          <div class="summary-meta">
+            <span class="summary-title">Active Wallets</span>
+            <strong id="activeWalletsCount" class="summary-value wallet-dark-text">3 Accounts</strong>
+          </div>
+        </div>
+
+        <div class="summary-pill">
+          <span id="budgetPillIcon" class="summary-icon income-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20"></path>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </span>
+          <div class="summary-meta">
+            <span id="budgetRemainingTitle" class="summary-title">Budget Left</span>
+            <strong id="budgetRemainingValue" class="summary-value income-text">₱6,500.00</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Action Pills -->
+    <div class="wallet-actions">
+      <button type="button" id="openTransferBtn" class="action-pill-btn">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="17 1 21 5 17 9"></polyline>
+          <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+          <polyline points="7 23 3 19 7 15"></polyline>
+          <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+        </svg>
+        <span>Transfer Funds</span>
+      </button>
+
+      <button type="button" id="openAccountBtn" class="action-pill-btn">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Add Account</span>
+      </button>
+    </div>
+
+    <!-- My Accounts List -->
+    <section class="wallet-card" aria-label="My accounts">
+      <div class="card-header">
+        <h2 class="section-title">My Accounts</h2>
+        <span id="accountsSubtitle" class="spending-total">Synced with balance</span>
+      </div>
+
+      <ul id="walletAccountsList" class="accounts-list"></ul>
+    </section>
+
+    <!-- Monthly Budgets Card -->
+    <section class="wallet-card" aria-label="Monthly category budgets">
+      <div class="card-header">
+        <h2 class="section-title">Monthly Budgets</h2>
+        <button type="button" id="openBudgetModalBtn" class="text-action-btn">Edit Limits</button>
+      </div>
+
+      <div class="overall-budget-box">
+        <div class="overall-budget-top">
+          <span id="budgetOverviewText" class="overall-budget-label">₱7,500.00 of ₱14,000.00 used</span>
+          <strong id="budgetOverviewPct" class="overall-budget-pct">54%</strong>
+        </div>
+        <div class="budget-track overall-track">
+          <div id="budgetOverviewFill" class="budget-fill fill-overall"></div>
+        </div>
+      </div>
+
+      <div id="budgetCategoryList" class="budget-list"></div>
+    </section>
+
+    <!-- Recent Transfers Log -->
+    <section class="wallet-card" aria-label="Recent wallet transfers">
+      <div class="card-header">
+        <h2 class="section-title">Recent Transfers</h2>
+        <span class="spending-total">Internal moves</span>
+      </div>
+
+      <ul id="transferHistoryList" class="transfer-list"></ul>
+    </section>
+  </div>
+
+  <!-- Floating Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button type="button" class="nav-item" data-nav="home" aria-label="Home">
+      <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor">
+        <path d="M12.71 2.29a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 .71 1.71H4v7a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-5h4v5a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7h1a1 1 0 0 0 .71-1.71z" />
+      </svg>
+    </button>
+
+    <button type="button" class="nav-item" data-nav="analytics" aria-label="Analytics">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3v18h18"></path>
+        <line x1="8" y1="17" x2="8" y2="11"></line>
+        <line x1="13" y1="17" x2="13" y2="7"></line>
+        <line x1="18" y1="17" x2="18" y2="13"></line>
+      </svg>
+    </button>
+
+    <button type="button" id="openAddModalBtn" class="fab-add" aria-label="Add transaction">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+
+    <button type="button" class="nav-item active" data-nav="wallet" aria-label="Wallet">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+        <path d="M16 12h6"></path>
+      </svg>
+    </button>
+
+    <button type="button" class="nav-item" data-nav="profile" aria-label="Profile">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- 1. Quick Add Transaction Modal -->
+  <div id="addModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Transaction</h3>
+        <button type="button" id="closeModalBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="txForm" class="tx-form">
+        <div class="type-switch">
+          <button type="button" class="type-btn active" data-type="expense">Expense</button>
+          <button type="button" class="type-btn" data-type="income">Income</button>
+        </div>
+
+        <input
+          type="text"
+          id="txTitle"
+          class="sheet-input"
+          placeholder="Description (e.g., Groceries, Salary)"
+          required
+        />
+
+        <input
+          type="number"
+          id="txAmount"
+          class="sheet-input"
+          placeholder="Amount in ₱ (e.g., 350)"
+          min="1"
+          step="0.01"
+          required
+        />
+
+        <select id="txWallet" class="sheet-input" aria-label="Select wallet account"></select>
+
+        <select id="txCategory" class="sheet-input" aria-label="Select expense category">
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Bills">Bills</option>
+          <option value="Shopping">Shopping</option>
+        </select>
+
+        <button type="submit" class="save-tx-btn">Save Transaction</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Transfer Funds Modal -->
+  <div id="transferModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="transferModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="transferModalTitle">Transfer Funds</h3>
+        <button type="button" id="closeTransferBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="transferForm" class="tx-form">
+        <label class="field-label" for="fromWallet">From Account</label>
+        <select id="fromWallet" class="sheet-input"></select>
+
+        <label class="field-label" for="toWallet">To Account</label>
+        <select id="toWallet" class="sheet-input"></select>
+
+        <input
+          type="number"
+          id="transferAmount"
+          class="sheet-input"
+          placeholder="Amount in ₱ (e.g., 1000)"
+          min="1"
+          step="0.01"
+          required
+        />
+
+        <input
+          type="text"
+          id="transferNote"
+          class="sheet-input"
+          placeholder="Note (optional, e.g., Cash-in)"
+        />
+
+        <button type="submit" class="save-tx-btn">Confirm Transfer</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Add New Wallet Account Modal -->
+  <div id="accountModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="accountModalTitle">Add Wallet Account</h3>
+        <button type="button" id="closeAccountBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="accountForm" class="tx-form">
+        <input
+          type="text"
+          id="accName"
+          class="sheet-input"
+          placeholder="Account Name (e.g., Maya, BDO, Emergency)"
+          required
+        />
+
+        <select id="accType" class="sheet-input" aria-label="Account type">
+          <option value="E-Wallet">E-Wallet</option>
+          <option value="Bank">Bank Account</option>
+          <option value="Cash">Cash</option>
+          <option value="Savings">Savings Vault</option>
+        </select>
+
+        <input
+          type="number"
+          id="accBalance"
+          class="sheet-input"
+          placeholder="Opening Balance in ₱ (0 if transferring later)"
+          min="0"
+          step="0.01"
+          required
+        />
+
+        <button type="submit" class="save-tx-btn">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Edit Monthly Budgets Modal -->
+  <div id="budgetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="budgetModalTitle">Edit Monthly Budgets</h3>
+        <button type="button" id="closeBudgetBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="budgetForm" class="tx-form">
+        <div class="budget-input-grid">
+          <div>
+            <label class="field-label" for="budgetFood">Food (₱)</label>
+            <input type="number" id="budgetFood" class="sheet-input full-width" min="0" step="50" required />
+          </div>
+          <div>
+            <label class="field-label" for="budgetTransport">Transport (₱)</label>
+            <input type="number" id="budgetTransport" class="sheet-input full-width" min="0" step="50" required />
+          </div>
+          <div>
+            <label class="field-label" for="budgetBills">Bills (₱)</label>
+            <input type="number" id="budgetBills" class="sheet-input full-width" min="0" step="50" required />
+          </div>
+          <div>
+            <label class="field-label" for="budgetShopping">Shopping (₱)</label>
+            <input type="number" id="budgetShopping" class="sheet-input full-width" min="0" step="50" required />
+          </div>
+        </div>
+
+        <button type="submit" class="save-tx-btn">Save Budget Limits</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/cloud-sync.js"></script>
+  <script src="js/wallet.js"></script>
+</body>
+</html>
