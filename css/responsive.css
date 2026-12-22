@@ -127,9 +127,16 @@ body:not(:has(.app-shell)) .register-card {
   }
 
   .bottom-nav {
-    bottom: max(12px, env(safe-area-inset-bottom));
+    bottom: 12px;
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
+  }
+}
+
+/* Apply home-indicator offset only when launched as a Home Screen PWA */
+@media (max-width: 1023px) and (display-mode: standalone) {
+  .bottom-nav {
+    bottom: max(12px, env(safe-area-inset-bottom));
   }
 }
 
@@ -149,16 +156,20 @@ body:not(:has(.app-shell)) .register-card {
     gap: 10px;
   }
 
-  .top-bar > div,
-  .greeting-wrap,
+  .user-intro,
+  .greeting-box,
   .header-left {
     min-width: 0;
     flex: 1;
   }
 
+  .notif-btn {
+    flex-shrink: 0;
+  }
+
   .top-bar h1,
   .greeting-title {
-    font-size: clamp(1.05rem, 4.4vw, 1.3rem);
+    font-size: clamp(1rem, 4.2vw, 1.22rem);
     line-height: 1.25;
     overflow-wrap: anywhere;
     word-break: break-word;
@@ -166,7 +177,7 @@ body:not(:has(.app-shell)) .register-card {
 
   /* 2. Prevent Income / Expenses pills from clipping past the balance card */
   .balance-card {
-    padding: 20px 16px;
+    padding: 18px 16px;
     overflow: hidden;
   }
 
@@ -182,6 +193,7 @@ body:not(:has(.app-shell)) .register-card {
     width: 100%;
     padding: 10px;
     gap: 8px;
+    overflow: hidden;
   }
 
   .summary-icon {
@@ -196,11 +208,11 @@ body:not(:has(.app-shell)) .register-card {
   }
 
   .summary-title {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
   }
 
   .summary-value {
-    font-size: clamp(0.8rem, 3.6vw, 0.96rem);
+    font-size: clamp(0.74rem, 3.4vw, 0.88rem);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -208,43 +220,47 @@ body:not(:has(.app-shell)) .register-card {
 
   /* 3. Fit Monthly Spending donut & right-side Bills legend cleanly inside card */
   .spending-card {
-    padding: 18px 14px;
+    padding: 18px 14px 20px;
     overflow: hidden;
   }
 
-  .spending-card > div:last-child {
-    gap: 6px;
+  .chart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
+    gap: 6px;
   }
 
-  .spending-card > div:last-child > * {
+  .legend-col,
+  .legend-item {
     min-width: 0;
-  }
-
-  .spending-card > div:last-child > div:has(svg),
-  .spending-card .donut-wrap,
-  .spending-card .donut-container {
-    width: 112px !important;
-    height: 112px !important;
-    flex-shrink: 0;
-  }
-
-  .spending-card svg {
-    width: 112px !important;
-    height: 112px !important;
     max-width: 100%;
   }
 
-  #donutSpentAmount {
-    font-size: 0.88rem;
+  .donut-wrap {
+    width: clamp(104px, 28vw, 124px);
+    height: clamp(104px, 28vw, 124px);
+    flex-shrink: 0;
+  }
+
+  .donut-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  #donutSpentAmount,
+  .donut-amount {
+    font-size: clamp(0.74rem, 2.8vw, 0.9rem);
   }
 
   #legendFood,
   #legendTransport,
-  #legendBills {
-    font-size: 0.68rem;
-    white-space: nowrap;
-    letter-spacing: -0.01em;
+  #legendBills,
+  .legend-stats {
+    font-size: clamp(0.6rem, 2.4vw, 0.72rem);
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: break-word;
   }
 }
 
