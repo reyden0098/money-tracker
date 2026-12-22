@@ -223,6 +223,15 @@
   transform: scale(0.99);
 }
 
+a.setting-row {
+  text-decoration: none;
+  color: inherit;
+}
+
+a.setting-row .setting-sub {
+  overflow-wrap: anywhere;
+}
+
 .setting-left {
   display: flex;
   align-items: center;
@@ -345,6 +354,105 @@
 
 .switch input:checked + .slider::before {
   transform: translateX(19px);
+}
+
+/* About & Developer Card */
+.dev-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dev-card-head .group-heading {
+  margin-bottom: 0;
+}
+
+.dev-version-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--primary-blue);
+  background: #e5edff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.dev-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 2px 14px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #eef2fa;
+}
+
+.dev-logo-badge,
+.dev-logo-img {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.dev-logo-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hero-gradient);
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 14px rgba(75, 107, 251, 0.22);
+}
+
+.dev-logo-img {
+  object-fit: cover;
+}
+
+.dev-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dev-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.25;
+}
+
+.dev-role {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.dev-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.dev-stack span {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: #f4f7ff;
+  border: 1px solid #eef2fa;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.dev-footer {
+  font-size: 0.7rem;
+  color: #9ba3b8;
+  text-align: center;
+  margin: 14px 0 0;
 }
 
 /* Sign Out Pill Button */
