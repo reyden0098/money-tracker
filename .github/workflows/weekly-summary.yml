@@ -18,16 +18,14 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install Firebase Admin SDK
+      - name: Install dependencies
         working-directory: .github/weekly-mailer
-        run: npm init -y && npm install firebase-admin
+        run: npm init -y && npm install firebase-admin nodemailer
 
       - name: Send weekly summaries to all users
         working-directory: .github/weekly-mailer
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          EMAILJS_SERVICE_ID: service_8bky9aa
-          EMAILJS_TEMPLATE_ID: template_cx8pvu5
-          EMAILJS_PUBLIC_KEY: rKj8NctkuGp0PFtZj
-          EMAILJS_PRIVATE_KEY: ${{ secrets.EMAILJS_PRIVATE_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: node send-weekly-summary.mjs
