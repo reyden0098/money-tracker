@@ -176,7 +176,7 @@ body {
 }
 
 .hidden {
-  display: none;
+  display: none !important;
 }
 
 .pill-btn {
@@ -323,6 +323,10 @@ body {
   justify-content: center;
   padding: 18px;
   z-index: 50;
+}
+
+.auth-modal-backdrop.hidden {
+  display: none !important;
 }
 
 .auth-modal-card {
