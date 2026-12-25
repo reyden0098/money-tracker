@@ -480,6 +480,7 @@ body {
   align-items: center;
   gap: 13px;
   min-width: 0;
+  flex: 1;
 }
 
 .tx-icon {
@@ -536,6 +537,13 @@ body {
   margin-top: 1px;
 }
 
+.tx-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .tx-amount {
   font-size: 0.94rem;
   font-weight: 700;
@@ -545,6 +553,27 @@ body {
 
 .tx-amount.positive {
   color: var(--green);
+}
+
+.tx-delete-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #9ba3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.tx-delete-btn:hover,
+.tx-delete-btn:active {
+  background: var(--red-soft);
+  color: var(--red);
+  transform: scale(0.95);
 }
 
 .empty-state {

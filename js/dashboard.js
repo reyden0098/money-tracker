@@ -140,6 +140,9 @@ function loadGreeting() {
   const userNameEl = document.getElementById("userName");
   if (user && user.name && user.name !== "Google User") {
     userNameEl.textContent = user.name;
+  } else if (user && user.email) {
+    const prefix = user.email.split("@")[0];
+    userNameEl.textContent = prefix.charAt(0).toUpperCase() + prefix.slice(1);
   } else {
     userNameEl.textContent = "User";
   }
@@ -188,6 +191,37 @@ function updateSummaryAndChart() {
   setSegment("segFood", pctFood, pctBills + pctTransport);
 }
 
+function deleteTransaction(txId) {
+  const idx = state.transactions.findIndex((tx) => String(tx.id) === String(txId));
+  if (idx === -1) return;
+
+  const tx = state.transactions[idx];
+  const confirmed = confirm(
+    `Delete "${tx.title}" (${formatPeso(tx.amount)})?`
+  );
+  if (!confirmed) return;
+
+  const amt = Number(tx.amount) || 0;
+  if (tx.type === "income") {
+    state.income = Math.max(0, Number((state.income - amt).toFixed(2)));
+  } else {
+    state.expenses = Math.max(0, Number((state.expenses - amt).toFixed(2)));
+    if (tx.category && typeof state.categories[tx.category] === "number") {
+      state.categories[tx.category] = Math.max(
+        0,
+        Number((state.categories[tx.category] - amt).toFixed(2))
+      );
+    }
+  }
+
+  state.transactions.splice(idx, 1);
+  saveState();
+  updateSummaryAndChart();
+  renderTransactions();
+  showToast("Transaction deleted.");
+  window.MTNotifications?.updateBellBadge();
+}
+
 function renderTransactions() {
   const list = document.getElementById("transactionList");
   const filtered = state.transactions.filter((tx) => {
@@ -221,13 +255,35 @@ function renderTransactions() {
               <p class="tx-date">${escapeHtml(formatRelativeDate(tx))}</p>
             </div>
           </div>
-          <span class="tx-amount ${isIncome ? "positive" : ""}">
-            ${amountPrefix}${formatPeso(tx.amount)}
-          </span>
+          <div class="tx-right">
+            <span class="tx-amount ${isIncome ? "positive" : ""}">
+              ${amountPrefix}${formatPeso(tx.amount)}
+            </span>
+            <button
+              type="button"
+              class="tx-delete-btn"
+              data-id="${escapeHtml(tx.id)}"
+              aria-label="Delete ${escapeHtml(tx.title)}"
+              title="Delete transaction"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+              </svg>
+            </button>
+          </div>
         </li>
       `;
     })
     .join("");
+
+  list.querySelectorAll(".tx-delete-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      deleteTransaction(btn.dataset.id);
+    });
+  });
 }
 
 // Balance Eye Toggle
