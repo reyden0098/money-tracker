@@ -4,7 +4,8 @@ import {
   signInWithRedirect,
   getRedirectResult,
   onAuthStateChanged,
-  signOut
+  signOut,
+  sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {
   auth,
@@ -25,11 +26,25 @@ const loginBtn = document.getElementById("loginBtn");
 const googleBtn = document.getElementById("googleBtn");
 const googleBtnText = document.getElementById("googleBtnText");
 
+// Forgot Password Elements
+const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
+const forgotPasswordModal = document.getElementById("forgotPasswordModal");
+const closeForgotBtn = document.getElementById("closeForgotBtn");
+const forgotPasswordForm = document.getElementById("forgotPasswordForm");
+const resetEmailInput = document.getElementById("resetEmailInput");
+const forgotStatusMsg = document.getElementById("forgotStatusMsg");
+const sendResetBtn = document.getElementById("sendResetBtn");
+
 let isHandlingAuthAction = false;
 
 function showMessage(text, isSuccess = false) {
   statusMsg.textContent = text;
   statusMsg.classList.toggle("success", isSuccess);
+}
+
+function showForgotMessage(text, isSuccess = false) {
+  forgotStatusMsg.textContent = text;
+  forgotStatusMsg.classList.toggle("success", isSuccess);
 }
 
 function triggerShake() {
@@ -118,6 +133,79 @@ togglePasswordBtn.addEventListener("click", () => {
     "aria-label",
     isHidden ? "Hide password" : "Show password"
   );
+});
+
+// Forgot Password Modal Controls
+function openForgotModal() {
+  resetEmailInput.value = emailInput.value.trim();
+  resetEmailInput.classList.remove("input-error");
+  showForgotMessage("");
+  forgotPasswordModal.classList.remove("hidden");
+  resetEmailInput.focus();
+}
+
+function closeForgotModal() {
+  forgotPasswordModal.classList.add("hidden");
+}
+
+forgotPasswordBtn.addEventListener("click", openForgotModal);
+closeForgotBtn.addEventListener("click", closeForgotModal);
+
+forgotPasswordModal.addEventListener("click", (e) => {
+  if (e.target === forgotPasswordModal) closeForgotModal();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !forgotPasswordModal.classList.contains("hidden")) {
+    closeForgotModal();
+  }
+});
+
+resetEmailInput.addEventListener("input", () => {
+  resetEmailInput.classList.remove("input-error");
+  if (forgotStatusMsg.textContent && !forgotStatusMsg.classList.contains("success")) {
+    showForgotMessage("");
+  }
+});
+
+forgotPasswordForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = resetEmailInput.value.trim().toLowerCase();
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!email || !emailPattern.test(email)) {
+    resetEmailInput.classList.add("input-error");
+    showForgotMessage("Please enter a valid email address.");
+    return;
+  }
+
+  sendResetBtn.disabled = true;
+  sendResetBtn.textContent = "Sending...";
+
+  try {
+    await sendPasswordResetEmail(auth, email, {
+      url: `${window.location.origin}/index.html`
+    });
+    showForgotMessage(
+      `Reset link sent to ${email}. Check your Inbox and Spam folder.`,
+      true
+    );
+  } catch (err) {
+    if (err.code === "auth/invalid-email") {
+      showForgotMessage("Please enter a valid email address.");
+    } else if (err.code === "auth/too-many-requests") {
+      showForgotMessage("Too many requests. Please wait a moment and try again.");
+    } else {
+      showForgotMessage(
+        "If an account exists for that email, a password reset link has been sent.",
+        true
+      );
+    }
+  } finally {
+    sendResetBtn.disabled = false;
+    sendResetBtn.textContent = "Send Reset Link";
+  }
 });
 
 // Email & Password Sign-In
