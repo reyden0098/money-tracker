@@ -307,6 +307,40 @@
     </div>
   </div>
 
+  <!-- Delete Transaction Confirmation Modal -->
+  <div id="deleteTxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteTxModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="deleteTxModalTitle">Delete Transaction?</h3>
+        <button type="button" id="closeDeleteTxBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="tx-form">
+        <p id="deleteTxSummary" style="font-size: 0.9rem; color: #5b6478; line-height: 1.5; margin: 0 0 6px;">
+          Are you sure you want to remove this record?
+        </p>
+
+        <button
+          type="button"
+          id="confirmDeleteTxBtn"
+          class="save-tx-btn"
+          style="background: linear-gradient(135deg, #ef4444, #dc2626);"
+        >
+          Delete Transaction
+        </button>
+
+        <button
+          type="button"
+          id="cancelDeleteTxBtn"
+          class="save-tx-btn"
+          style="background: #eef1f7; color: #374151; box-shadow: none;"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script type="module" src="js/cloud-sync.js"></script>

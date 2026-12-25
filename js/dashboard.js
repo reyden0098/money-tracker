@@ -27,6 +27,7 @@ let activeCategory = "All";
 let balanceHidden = false;
 let showAllTransactions = false;
 let selectedTxType = "expense";
+let pendingDeleteTxId = null;
 
 const formatPeso = (num) => {
   const sign = num < 0 ? "-" : "";
@@ -191,17 +192,39 @@ function updateSummaryAndChart() {
   setSegment("segFood", pctFood, pctBills + pctTransport);
 }
 
-function deleteTransaction(txId) {
+// Delete Transaction Modal & Logic
+const deleteTxModal = document.getElementById("deleteTxModal");
+const deleteTxSummary = document.getElementById("deleteTxSummary");
+
+function closeDeleteTxModal() {
+  pendingDeleteTxId = null;
+  if (deleteTxModal) deleteTxModal.classList.add("hidden");
+}
+
+function openDeleteTxModal(txId) {
+  const tx = state.transactions.find((item) => String(item.id) === String(txId));
+  if (!tx) return;
+
+  pendingDeleteTxId = tx.id;
+
+  if (!deleteTxModal || !deleteTxSummary) {
+    executeDeleteTransaction(tx.id);
+    return;
+  }
+
+  const sign = tx.type === "income" ? "+" : "-";
+  const color = tx.type === "income" ? "#169c53" : "#d93848";
+  deleteTxSummary.innerHTML = `Remove <strong>${escapeHtml(tx.title)}</strong> (<strong style="color: ${color};">${sign}${formatPeso(tx.amount)}</strong>)? Your balance and charts will update automatically.`;
+  deleteTxModal.classList.remove("hidden");
+}
+
+function executeDeleteTransaction(txId) {
   const idx = state.transactions.findIndex((tx) => String(tx.id) === String(txId));
   if (idx === -1) return;
 
   const tx = state.transactions[idx];
-  const confirmed = confirm(
-    `Delete "${tx.title}" (${formatPeso(tx.amount)})?`
-  );
-  if (!confirmed) return;
-
   const amt = Number(tx.amount) || 0;
+
   if (tx.type === "income") {
     state.income = Math.max(0, Number((state.income - amt).toFixed(2)));
   } else {
@@ -218,9 +241,22 @@ function deleteTransaction(txId) {
   saveState();
   updateSummaryAndChart();
   renderTransactions();
+  closeDeleteTxModal();
   showToast("Transaction deleted.");
   window.MTNotifications?.updateBellBadge();
 }
+
+document.getElementById("closeDeleteTxBtn")?.addEventListener("click", closeDeleteTxModal);
+document.getElementById("cancelDeleteTxBtn")?.addEventListener("click", closeDeleteTxModal);
+document.getElementById("confirmDeleteTxBtn")?.addEventListener("click", () => {
+  if (pendingDeleteTxId !== null) {
+    executeDeleteTransaction(pendingDeleteTxId);
+  }
+});
+
+deleteTxModal?.addEventListener("click", (e) => {
+  if (e.target === deleteTxModal) closeDeleteTxModal();
+});
 
 function renderTransactions() {
   const list = document.getElementById("transactionList");
@@ -281,7 +317,7 @@ function renderTransactions() {
 
   list.querySelectorAll(".tx-delete-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      deleteTransaction(btn.dataset.id);
+      openDeleteTxModal(btn.dataset.id);
     });
   });
 }
