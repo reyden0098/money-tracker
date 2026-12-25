@@ -54,6 +54,38 @@ const formatPeso = (num) => {
   );
 };
 
+function getEntryTimestamp(entry) {
+  if (!entry || typeof entry !== "object") return null;
+  if (typeof entry.createdAt === "number" && Number.isFinite(entry.createdAt)) {
+    return entry.createdAt;
+  }
+  if (typeof entry.createdAt === "string" && entry.createdAt.trim()) {
+    const parsedCreated = Date.parse(entry.createdAt);
+    if (!Number.isNaN(parsedCreated)) return parsedCreated;
+  }
+  const numId = Number(entry.id);
+  if (Number.isFinite(numId) && numId >= 1000000000000 && numId <= 4102444800000) {
+    return numId;
+  }
+  if (typeof entry.date === "string" && entry.date !== "Just now") {
+    const parsedDate = Date.parse(entry.date);
+    if (!Number.isNaN(parsedDate)) return parsedDate;
+  }
+  return null;
+}
+
+function formatCsvDate(entry) {
+  const ts = getEntryTimestamp(entry);
+  if (!ts) return (entry && entry.date) || "";
+  return new Date(ts).toLocaleString("en-PH", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit"
+  });
+}
+
 function saveState() {
   localStorage.setItem("mt_dashboard_state", JSON.stringify(state));
 }
@@ -337,7 +369,7 @@ document.getElementById("exportBtn").addEventListener("click", () => {
       t.category,
       t.type,
       t.amount.toFixed(2),
-      `"${t.date}"`
+      `"${formatCsvDate(t).replace(/"/g, '""')}"`
     ])
   ];
   const csvContent = rows.map((r) => r.join(",")).join("\n");
@@ -409,10 +441,12 @@ txForm.addEventListener("submit", (e) => {
     state.categories[category] = (state.categories[category] || 0) + amount;
   }
 
+  const now = Date.now();
   state.transactions.unshift({
-    id: Date.now(),
+    id: now,
+    createdAt: now,
     title,
-    date: "Just now",
+    date: new Date(now).toISOString(),
     amount,
     type: selectedTxType,
     category
@@ -423,6 +457,7 @@ txForm.addEventListener("submit", (e) => {
   resetTxModal();
   addModal.classList.add("hidden");
   showToast("Transaction added & charts updated!");
+  window.MTNotifications?.checkBudgetAlerts(showToast);
 });
 
 // Bottom Navigation Bar Links

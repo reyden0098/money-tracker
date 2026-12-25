@@ -473,10 +473,12 @@ txForm.addEventListener("submit", (e) => {
     state.categories[category] = (state.categories[category] || 0) + amount;
   }
 
+  const now = Date.now();
   state.transactions.unshift({
-    id: Date.now(),
+    id: now,
+    createdAt: now,
     title,
-    date: "Just now",
+    date: new Date(now).toISOString(),
     amount,
     type: selectedTxType,
     category

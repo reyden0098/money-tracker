@@ -40,6 +40,89 @@ const formatPeso = (num) => {
   );
 };
 
+const escapeHtml = (str) =>
+  String(str).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[ch]));
+
+function getEntryTimestamp(entry) {
+  if (!entry || typeof entry !== "object") return null;
+  if (typeof entry.createdAt === "number" && Number.isFinite(entry.createdAt)) {
+    return entry.createdAt;
+  }
+  if (typeof entry.createdAt === "string" && entry.createdAt.trim()) {
+    const parsedCreated = Date.parse(entry.createdAt);
+    if (!Number.isNaN(parsedCreated)) return parsedCreated;
+  }
+  const numId = Number(entry.id);
+  if (Number.isFinite(numId) && numId >= 1000000000000 && numId <= 4102444800000) {
+    return numId;
+  }
+  if (typeof entry.date === "string" && entry.date !== "Just now") {
+    const parsedDate = Date.parse(entry.date);
+    if (!Number.isNaN(parsedDate)) return parsedDate;
+  }
+  return null;
+}
+
+function formatRelativeDate(entry) {
+  const ts = getEntryTimestamp(entry);
+  if (!ts) return (entry && entry.date) || "Just now";
+
+  const nowMs = Date.now();
+  const diffMs = Math.max(0, nowMs - ts);
+  const diffMins = Math.floor(diffMs / 60000);
+
+  if (diffMins < 1) return "Just now";
+  if (diffMins < 60) {
+    return diffMins === 1 ? "1 min ago" : `${diffMins} mins ago`;
+  }
+
+  const now = new Date(nowMs);
+  const txDate = new Date(ts);
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const startOfTxDay = new Date(txDate.getFullYear(), txDate.getMonth(), txDate.getDate());
+  const dayDiff = Math.round((startOfToday - startOfTxDay) / 86400000);
+
+  const timeStr = txDate.toLocaleTimeString("en-PH", {
+    hour: "numeric",
+    minute: "2-digit"
+  });
+  const shortDate = txDate.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric"
+  });
+
+  if (dayDiff < 0) return `${shortDate}, ${timeStr}`;
+
+  if (dayDiff === 0) {
+    const diffHrs = Math.floor(diffMins / 60);
+    return diffHrs === 1 ? "1 hr ago" : `${diffHrs} hrs ago`;
+  }
+
+  if (dayDiff === 1) {
+    return `Yesterday, ${timeStr}`;
+  }
+
+  if (dayDiff < 7) {
+    return `${dayDiff} days ago, ${shortDate}`;
+  }
+
+  if (txDate.getFullYear() === now.getFullYear()) {
+    return `${shortDate}, ${timeStr}`;
+  }
+
+  return txDate.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric"
+  });
+}
+
 function saveState() {
   localStorage.setItem("mt_dashboard_state", JSON.stringify(state));
 }
@@ -134,8 +217,8 @@ function renderTransactions() {
           <div class="tx-left">
             <span class="tx-icon ${iconClass}" aria-hidden="true">${iconSvg}</span>
             <div class="tx-details">
-              <p class="tx-title">${tx.title}</p>
-              <p class="tx-date">${tx.date}</p>
+              <p class="tx-title">${escapeHtml(tx.title)}</p>
+              <p class="tx-date">${escapeHtml(formatRelativeDate(tx))}</p>
             </div>
           </div>
           <span class="tx-amount ${isIncome ? "positive" : ""}">
@@ -226,10 +309,12 @@ txForm.addEventListener("submit", (e) => {
     state.categories[category] = (state.categories[category] || 0) + amount;
   }
 
+  const now = Date.now();
   state.transactions.unshift({
-    id: Date.now(),
+    id: now,
+    createdAt: now,
     title,
-    date: "Just now",
+    date: new Date(now).toISOString(),
     amount,
     type: selectedTxType,
     category
@@ -326,6 +411,8 @@ window.addEventListener("pageshow", () => {
   renderTransactions();
   window.MTNotifications?.updateBellBadge();
 });
+
+setInterval(renderTransactions, 60000);
 
 loadGreeting();
 updateSummaryAndChart();
