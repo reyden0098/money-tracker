@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script src="js/auth-guard.js"></script>
+  <meta name="description" content="Manage your accounts, transfers, and monthly category budgets in Money Tracker." />
+  <meta property="og:title" content="Wallet | Money Tracker" />
+  <meta property="og:description" content="Manage your accounts, transfers, and monthly category budgets in Money Tracker." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#4b6bfb" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Money Tracker" />
+  <link rel="manifest" href="manifest.json" />
   <title>Wallet | Money Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -353,6 +364,7 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script type="module" src="js/cloud-sync.js"></script>
+  <script src="js/notifications.js"></script>
   <script src="js/wallet.js"></script>
 </body>
 </html>

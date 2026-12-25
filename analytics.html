@@ -1,8 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script src="js/auth-guard.js"></script>
+  <meta name="description" content="View your spending breakdown, savings rate, and financial insights in Money Tracker." />
+  <meta property="og:title" content="Analytics | Money Tracker" />
+  <meta property="og:description" content="View your spending breakdown, savings rate, and financial insights in Money Tracker." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#4b6bfb" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Money Tracker" />
+  <link rel="manifest" href="manifest.json" />
   <title>Analytics | Money Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,16 +62,16 @@
     <section class="balance-card analytics-hero" aria-label="Net savings summary">
       <div class="balance-top">
         <span id="netSavingsLabel" class="balance-label">MONTHLY NET SAVINGS</span>
-        <span id="savingsRateBadge" class="rate-badge">76.6% Saved</span>
+        <span id="savingsRateBadge" class="rate-badge">0.0% Saved</span>
       </div>
 
-      <p id="netSavingsAmount" class="balance-amount">₱24,500.00</p>
+      <p id="netSavingsAmount" class="balance-amount">₱0.00</p>
 
       <!-- Budget / Income Spent Progress Bar -->
       <div class="ratio-box">
         <div class="ratio-labels">
-          <span id="spendRatioText">23.4% of income spent</span>
-          <span id="periodIncomeLabel">₱32,000.00 income</span>
+          <span id="spendRatioText">0.0% of income spent</span>
+          <span id="periodIncomeLabel">₱0.00 income</span>
         </div>
         <div class="ratio-track">
           <div id="spendRatioFill" class="ratio-fill"></div>
@@ -76,7 +88,7 @@
           </span>
           <div class="summary-meta">
             <span class="summary-title">Daily Avg.</span>
-            <strong id="avgDailySpend" class="summary-value metric-dark">₱250.00</strong>
+            <strong id="avgDailySpend" class="summary-value metric-dark">₱0.00</strong>
           </div>
         </div>
 
@@ -88,7 +100,7 @@
           </span>
           <div class="summary-meta">
             <span class="summary-title">Top Spend</span>
-            <strong id="topCategoryName" class="summary-value metric-dark">Bills</strong>
+            <strong id="topCategoryName" class="summary-value metric-dark">None</strong>
           </div>
         </div>
       </div>
@@ -117,7 +129,7 @@
     <section class="analytics-card" aria-label="Spending by category">
       <div class="card-header">
         <h2 class="section-title">Category Breakdown</h2>
-        <span id="breakdownTotalLabel" class="spending-total">₱7,500.00 total</span>
+        <span id="breakdownTotalLabel" class="spending-total">₱0.00 total</span>
       </div>
 
       <div id="categoryBreakdownList" class="breakdown-list"></div>
@@ -222,6 +234,7 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script type="module" src="js/cloud-sync.js"></script>
+  <script src="js/notifications.js"></script>
   <script src="js/analytics.js"></script>
 </body>
 </html>
